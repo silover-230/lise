@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lise</title>
+<meta name="description" content="Mon carnet de lecture : mes livres, la bibliothèque et ma liste d'achats.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#31BFC9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lise">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%23085361%22/%3E%3Cpath%20d%3D%22M5%2013.500c0-1.300%201-2.200%202.300-2.100%206.200.4%2011.700%201.700%2016.700%204.800%205-3.100%2010.500-4.400%2016.700-4.800%201.300-.1%202.300.8%202.300%202.100V36c0%201.200-.9%202-2.100%202.100-6%20.4-11.600%201.400-16.900%204.400-5.300-3-10.900-4-16.900-4.400C5.900%2038%205%2037.200%205%2036z%22%20fill%3D%22%23E6539A%22/%3E%3Cpath%20d%3D%22M24%2014.500C19.700%2010.200%2014.500%208%209.200%207.500c-.9-.1-1.700.6-1.700%201.500v23c0%20.9.700%201.500%201.500%201.600C14.700%2034%2019.900%2035.500%2024%2039z%22%20fill%3D%22%23FFFDF0%22/%3E%3Cpath%20d%3D%22M24%2014.500C28.300%2010.200%2033.500%208%2038.800%207.500c.9-.1%201.700.6%201.700%201.500v23c0%20.9-.7%201.500-1.500%201.600C33.300%2034%2028.100%2035.500%2024%2039z%22%20fill%3D%22%23DDD967%22/%3E%3Cpath%20d%3D%22M12%2015c3%20.5%205.600%201.700%208%203.500M12%2021c3%20.5%205.600%201.700%208%203.500M36%2015c-3%20.5-5.600%201.700-8%203.500M36%2021c-3%20.5-5.600%201.700-8%203.500%22%20fill%3D%22none%22%20stroke%3D%22%23085361%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E%0A">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--green:#085361;--turq:#31BFC9;--pink:#E6539A;--clown:#DF7557;--lime:#DDD967;--ink:#02222A;--txt:#FFFDF0;--soft:#D3E9EA;--r:28px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--green);color:var(--txt);font:500 17px/1.5 Nunito,"Avenir Next",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}
+p{margin:0}
+a{color:var(--lime)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--foc);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+.soft{color:var(--soft)}
+.st{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.12em}
+
+/* Une couleur dominante par section, le vert Evergreen sert au verre */
+body{--p:var(--turq);--a:var(--lime);--b:var(--pink);--s1:var(--lime);--soft:var(--ink);--foc:var(--ink);background:var(--p);color:var(--ink)}
+body[data-v=lib]{--p:var(--pink);--a:var(--clown);--b:var(--lime);--s1:var(--lime)}
+body[data-v=dico]{--p:var(--lime);--a:var(--turq);--b:var(--clown);--s1:var(--pink)}
+body[data-v=shop]{--p:var(--clown);--a:var(--pink);--b:var(--lime);--s1:var(--lime)}
+.glass,.note{--soft:#D3E9EA;--foc:var(--lime);color:var(--txt)}
+/* Verre liquide : teinte + flou + reflets sur la tranche */
+.glass{position:relative;background:linear-gradient(155deg,#ffffff38,#ffffff08 40%,#ffffff17),#08525fe0;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border-radius:var(--r);box-shadow:inset 1.5px 1.500px 1px #ffffff9c,inset -1.500px -1.500px 1px #ffffff4d,inset 0 0 22px #ffffff1c,0 16px 40px #02222a57}
+.btn{min-height:48px;padding:10px 20px;border-radius:99px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;background:linear-gradient(160deg,#ffffff3d,#ffffff0f),#085361cc;color:var(--txt);box-shadow:inset 1px 1px 1px #ffffff96,inset -1px -1px 1px #ffffff3d;transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn:active{transform:scale(.97)}
+.btn.on,.btn.lime{background:var(--lime);color:var(--ink)}.btn.pink{background:var(--pink);color:var(--ink)}.btn.turq{background:var(--turq);color:var(--ink)}.btn.clown{background:var(--clown);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Décor */
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(52vmax 44vmax at 100% -6%,var(--a),transparent 66%),radial-gradient(44vmax 40vmax at -10% 92%,var(--b),transparent 66%),var(--p)}
+#sky svg{position:absolute;animation:tw 5s ease-in-out infinite alternate}
+@keyframes tw{from{transform:scale(.72) rotate(-7deg);opacity:.5}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lenses"></defs></svg>
+
+<style>
+header{padding-top:calc(22px + env(safe-area-inset-top))}
+header h1{font-size:clamp(34px,5vw,46px);display:flex;align-items:center;gap:10px}
+header h1 svg{width:1.25em;height:1.25em}
+#bar{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:20;margin-top:18px}
+#bar form{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 22px;border-radius:99px;min-height:64px}
+.loupe{width:26px;flex:none;fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linecap:round}
+#q{flex:1;border:0;background:none;outline:0;font-size:19px;font-weight:700;height:50px}
+#q::placeholder,textarea::placeholder,.field::placeholder{color:#e2f0ee;opacity:1}
+#bar form:focus-within{outline:3px solid var(--lime);outline-offset:2px}
+#q::-webkit-search-cancel-button{display:none}
+nav.glass{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:7px;border-radius:99px;width:max-content;max-width:calc(100vw - 20px)}
+nav.glass{background:linear-gradient(155deg,#ffffff3d,#ffffff12 42%,#ffffff1f),#06424ee3}
+nav button{min-height:52px;padding:6px 20px;border-radius:99px;font-weight:800;white-space:nowrap}
+nav button[aria-current=true]{background:var(--lime);color:var(--ink);box-shadow:inset 1px 1px 2px #ffffffc9}
+nav b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:99px;background:var(--pink);color:var(--ink);font-size:14px;margin-left:5px;padding-inline:6px}
+@media(max-width:480px){nav.glass{gap:0;padding:5px}nav button{padding-inline:10px;font-size:14px}nav b{margin-left:3px;min-width:20px;height:20px;padding-inline:4px}}
+section{padding-top:clamp(34px,5vw,60px)}
+.head{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.scroll{display:flex;gap:9px;overflow-x:auto;padding:4px 4px 10px;margin-inline:-4px;scrollbar-width:none}
+.scroll>*{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:26px 18px;align-items:start}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}}
+.book{text-align:left;display:block;width:100%;border-radius:18px;transition:transform .22s}
+.book:hover{transform:translateY(-6px) rotate(-.6deg)}
+.cov{display:block;position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--c,var(--turq));color:var(--ink);box-shadow:0 12px 26px #02222a70}
+.cov::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,#ffffff42 0 3%,#0000001f 5%,transparent 9%);box-shadow:inset 1px 1px 1px #ffffff70}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cov .fake{position:absolute;inset:0;padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;font:400 19px/1.12 Gloock,Georgia,serif;overflow:hidden;overflow-wrap:break-word}
+.cov .fake i{height:9px;border-radius:9px;background:var(--ink);width:42%;align-self:flex-end;opacity:.8}
+.book strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;font-weight:800;margin-top:11px}
+.book small{display:block;font-size:15px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{position:absolute;z-index:1;left:9px;bottom:9px;background:var(--t);color:var(--ink);font-weight:800;font-size:14px;line-height:1;padding:8px 12px;border-radius:99px;box-shadow:inset 1px 1px 1px #ffffffa8,0 4px 12px #02222a66}
+.stars{color:var(--lime);background:#085361;border-radius:99px;padding:6px 11px;width:max-content;display:flex;gap:3px;font-size:16px;margin-top:7px}
+.empty{padding:clamp(24px,5vw,48px);display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.empty>.st{font-size:clamp(70px,14vw,130px);color:var(--lime)}
+.empty div{flex:1 1 260px}.empty h3{font-size:30px;margin-bottom:8px}
+h2{display:flex;align-items:center;gap:6px}
+/* Mes livres : la lecture en cours en grand */
+.now{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));margin-bottom:34px}
+.now article{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:clamp(16px,3vw,30px);padding:clamp(16px,2.500vw,26px);align-items:center}
+.now h3{font-size:clamp(25px,3.200vw,38px);overflow-wrap:break-word}.now p{margin:8px 0 18px;font-weight:700}
+@media(max-width:520px){.now article{grid-template-columns:112px minmax(0,1fr)}#sky svg:nth-child(2){display:none}}
+/* Bibliothèque : titre centré, rayons sur le côté */
+.libhead{text-align:center;margin-bottom:28px}.libhead h2{justify-content:center;font-size:clamp(38px,6vw,66px)}.libhead p{margin-top:8px}
+.libcols{display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;align-items:start}
+#genres{padding:12px;display:grid;gap:4px;position:sticky;top:112px}
+#genres button{min-height:44px;text-align:left;padding:8px 18px;border-radius:99px;font-weight:800;white-space:nowrap}#genres button:hover{background:#ffffff24}#genres button.on{background:var(--lime);color:var(--ink)}
+@media(max-width:760px){.libcols{grid-template-columns:minmax(0,1fr);gap:20px}#genres{position:static;display:flex;overflow-x:auto;scrollbar-width:none;border-radius:99px;padding:7px}#genres button{flex:none}}
+/* Dico : une grande carte de mot, les mots gardés dessous */
+.word{background:var(--pink);color:var(--ink);border-radius:36px;padding:clamp(24px,5vw,56px);box-shadow:inset 2px 2px 2px #ffffffb5,0 18px 44px #02222a66}
+.word h2{font-size:clamp(44px,9vw,92px);display:block;overflow-wrap:anywhere}
+.word .cls{font-weight:800;margin:6px 0 20px}.word ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;max-width:40em}
+.word li{font-size:clamp(20px,2.600vw,26px);line-height:1.4;font-weight:700}.word li::first-letter{text-transform:uppercase}.word li q{display:block;font-size:18px;font-weight:500;margin-top:6px}
+.word .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-weight:800}
+.word .btn{background:#02222a1f;color:var(--ink);box-shadow:none;min-height:44px}.word .btn.ink{background:var(--ink);color:var(--txt)}
+.word .src{margin-top:18px;font-size:15px}.word .src a{color:var(--ink);font-weight:800}
+.word .load{color:var(--ink)}.word .load .st{color:var(--lime)}
+#dico h3{font-size:32px;margin:40px 0 14px}
+.kept{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.kept button{text-align:left;padding:16px 20px;border-radius:24px}.kept strong{font:400 24px/1.2 Gloock,Georgia,serif;display:block}.kept span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* À acheter : titre à droite, face au total */
+#shop .head{justify-content:flex-end}
+.note{background:#064552e6;border-radius:20px;padding:14px 18px;margin-bottom:20px}
+.more{display:flex;justify-content:center;margin-top:28px}
+.load{display:flex;gap:10px;align-items:center;font-weight:700;padding:10px 0;color:var(--soft)}
+.load .st{color:var(--foc);font-size:22px;animation:sp 1.5s linear infinite}@keyframes sp{to{transform:rotate(180deg)}}
+footer{margin-top:70px;font-size:15px}
+footer .glass{padding:22px 26px;display:grid;gap:14px}
+</style>
+<header class="wrap"><h1><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13.500c0-1.300 1-2.200 2.300-2.100 6.200.4 11.700 1.700 16.700 4.800 5-3.100 10.500-4.400 16.700-4.800 1.300-.1 2.300.8 2.300 2.100V36c0 1.200-.9 2-2.100 2.100-6 .4-11.600 1.400-16.900 4.400-5.300-3-10.900-4-16.900-4.400C5.900 38 5 37.200 5 36z" fill="#E6539A"/><path d="M24 14.500C19.700 10.200 14.500 8 9.200 7.500c-.9-.1-1.700.6-1.700 1.500v23c0 .9.700 1.500 1.500 1.600C14.700 34 19.900 35.500 24 39z" fill="#FFFDF0"/><path d="M24 14.500C28.300 10.200 33.500 8 38.800 7.500c.9-.1 1.700.6 1.700 1.500v23c0 .9-.7 1.500-1.500 1.600C33.300 34 28.100 35.500 24 39z" fill="#DDD967"/><path d="M12 15c3 .5 5.600 1.700 8 3.500M12 21c3 .5 5.600 1.700 8 3.500M36 15c-3 .5-5.600 1.700-8 3.500M36 21c-3 .5-5.600 1.700-8 3.500" fill="none" stroke="#085361" stroke-width="2" stroke-linecap="round"/></svg>Lise</h1></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1.050 8.100 3.900 10.950 12 12-8.100 1.050-10.950 3.900-12 12-1.050-8.100-3.900-10.950-12-12 8.100-1.050 10.950-3.900 12-12z"/></symbol></svg>
+<div id="bar" class="wrap"><form class="glass" role="search">
+  <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>
+  <input id="q" type="search" placeholder="Titre, auteur ou ISBN" aria-label="Chercher un livre" autocomplete="off" enterkeyhint="search">
+  <button class="btn" type="button" id="clear" hidden>Effacer</button>
+</form></div>
+
+<main class="wrap">
+  <section id="results" hidden aria-live="polite">
+    <div class="head"><h2 id="rtitle"></h2></div>
+    <div id="rload"></div><div class="grid" id="rgrid"></div>
+    <div class="more"><button class="btn" data-act="manual">Pas trouvé ? L'ajouter à la main</button></div>
+  </section>
+  <div id="home">
+    <section id="mine"></section>
+  </div>
+  <section id="lib" hidden>
+    <div class="libhead"><h2>La bibliothèque</h2><p id="libsub">Les meilleures ventes numériques du moment en France</p></div>
+    <div class="libcols"><div class="glass" id="genres" role="group" aria-label="Rayons"></div>
+    <div><div id="gload"></div><div class="grid" id="ggrid"></div>
+      <div class="more"><button class="btn" id="gmore" data-act="gmore" hidden>Voir plus de livres</button></div></div></div>
+  </section>
+
+<style>
+#shop .cols{display:grid;grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){#shop .cols{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:clamp(18px,3vw,28px)}
+.panel h3{font-size:28px}
+.total{background:var(--lime);color:var(--ink);border-radius:22px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;font-weight:800}
+.total b{font:400 36px/1 Gloock,Georgia,serif}
+.item{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:start;gap:16px;padding:14px;border-radius:24px;margin-top:10px;background:#02222a42;border:3px solid transparent}
+.item.sel{border-color:var(--turq);background:#02222a75}
+.item .cov{border-radius:11px;width:78px}.item .fake{padding:8px;font-size:12px}.item .fake i{height:5px}
+.item strong{font-size:18px;line-height:1.25;display:block}
+.price{display:inline-flex;align-items:center;gap:6px;background:#02222a80;border-radius:14px;padding:0 13px;font-weight:800;font-size:19px}
+.price input{width:68px;height:46px;border:0;background:none;outline:0;text-align:right}
+.price:focus-within,.field:focus{outline:3px solid var(--lime)}
+.item .row{margin-top:10px;gap:8px}.item .btn{padding-inline:15px;min-height:44px;font-size:16px}
+.field{width:100%;min-height:52px;border:0;border-radius:18px;background:#02222a80;padding:10px 18px;font-weight:700}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.place{padding:15px 0;border-top:2px solid #ffffff2e;display:grid;gap:3px}
+.place strong{font-size:18px}.place .row{margin-top:5px;gap:4px 16px}.place a{font-weight:800;min-height:32px;display:inline-flex;align-items:center}
+.stock{background:var(--turq);color:var(--ink);border-radius:22px;padding:18px;margin:16px 0;display:grid;gap:12px;font-weight:700}
+.stock .btn{background:var(--ink);color:var(--txt);box-shadow:none}
+dialog{border:0;color:var(--txt);width:min(820px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(20px,4vw,34px);margin:auto}
+dialog.glass{position:fixed;background:linear-gradient(155deg,#ffffff38,#ffffff0d 42%,#ffffff1a),#06434fd1}
+dialog::backdrop{background:#02222a9e}
+.sheet{display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px}
+@media(max-width:620px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet>.cov{width:140px}}
+.sheet h3{font-size:clamp(28px,4vw,38px);padding-right:52px}
+.close{position:absolute;right:16px;top:16px;width:48px;height:48px;padding:0;z-index:2;font-size:24px}
+.box{background:#02222a5c;border-radius:22px;padding:16px 18px;margin-top:16px}
+.box h4{margin:0 0 10px;font-size:17px;font-weight:800}
+.rate button{font-size:34px;color:#ffffff52;width:46px;height:46px;transition:transform .15s}.rate button.on{color:var(--lime)}.rate button:hover{transform:scale(1.15)}
+.desc{max-height:7.600em;overflow:auto;margin-top:14px;white-space:pre-line}
+select.field{appearance:none;-webkit-appearance:none}option{color:#02222a;background:#fff}
+textarea.field{min-height:92px;resize:vertical;display:block}
+label{font-weight:800;display:block;margin:12px 0 6px}
+#toast{width:max-content;position:fixed;z-index:60;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lime);color:var(--ink);font-weight:800;border-radius:99px;padding:8px 10px 8px 22px;display:flex;align-items:center;gap:14px;min-height:54px;max-width:calc(100vw - 24px);box-shadow:0 12px 34px #02222a80}
+#toast button{flex:none;background:var(--ink);color:var(--txt);border-radius:99px;padding:8px 16px;min-height:42px;font-weight:800}
+</style>
+  <section id="dico" hidden></section>
+  <section id="shop" hidden></section>
+  <footer><div class="glass">
+    <p>Ton étagère est enregistrée dans ce navigateur, sur cet appareil. Fais une copie de temps en temps pour ne rien perdre, ou pour la passer sur un autre appareil.</p>
+    <div class="row"><button class="btn" data-act="export">Sauvegarder une copie</button><button class="btn" data-act="import">Reprendre une copie</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    <p>Livres : BnF, Apple Books, Open Library. Définitions : Dico des Ados et Wiktionnaire, licence CC BY-SA. Librairies et bibliothèques : © contributeurs OpenStreetMap. Villes : geo.api.gouv.fr.</p>
+  </div></footer>
+</main>
+
+<nav class="glass" aria-label="Sections">
+  <button data-act="go" data-to="mine">Mes livres</button><button data-act="go" data-to="lib">Bibliothèque</button><button data-act="go" data-to="dico">Dico</button><button data-act="go" data-to="shop">À acheter<b id="nbuy" hidden></b></button>
+</nav>
+<dialog id="dlg" class="glass" aria-label="Fiche du livre"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/gi,'oe').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const star=(c='st')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>`;
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const load=t=>`<p class="load">${star()}${t}</p>`;
+const plain=h=>new DOMParser().parseFromString(String(h||'').replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent.trim();
+const web=u=>/^https?:\/\//i.test(u||'')?u:'';
+const get=async(u,o={},ms=30000)=>{const c=new AbortController(),stop=()=>c.abort(),k=setTimeout(stop,ms);if(o.signal?.aborted)stop();o.signal?.addEventListener('abort',stop);
+  try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error('réponse '+r.status);const t=await r.text();return{text:async()=>t,json:async()=>JSON.parse(t)}}finally{clearTimeout(k)}};
+
+const STATUS={lecture:['Lecture','var(--turq)','turq'],pause:['En pause','var(--clown)','clown'],alire:['À lire','var(--lime)','lime'],lu:['Lu','var(--pink)','pink']};
+const GENRES=[['Tout',''],['Romans',9031],['Policier',9032],['SF et fantasy',9020],['Romance',9003],['BD et mangas',9026],['Jeunes adultes',11165],['Horreur',10048],['Jeunesse',9010],['Histoire',9015],['Biographies',9008],['Société',9002]];
+
+/* ---------- Données ---------- */
+const KEY='lise:v1';
+let S={books:{},words:{},city:{nom:'Bordeaux',code:'33063'}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('quatrieme:v1'));if(x?.books)S={...S,...x}}catch{}
+const seen=new Map();                                  // livres vus pendant la visite
+const book=id=>S.books[id]||seen.get(id);
+let filter='tous',view='mine',sel=null,undo=null,genre='',shown=24,kind='books',allPlaces=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast("Impossible d'enregistrer dans ce navigateur")}};
+const list=f=>Object.values(S.books).filter(f).sort((a,b)=>b.at-a.at);
+
+const mkId=(t,a)=>norm(t)+'|'+(norm(String(a).split(/[&,;]/)[0]).split(' ').pop()||'');
+const COLORS=['--turq','--pink','--clown','--lime'];
+function make(o){
+  const id=mkId(o.title,o.author),old=seen.get(id);
+  if(old){for(const k in o)if(old[k]==null||old[k]==='')old[k]=o[k];return old}
+  const b={...o,id};seen.set(id,b);return b;
+}
+
+/* ---------- Catalogues ---------- */
+/* Apple : format « callback » (le nom doit commencer par une lettre). fetch() échoue selon l'origine de la page */
+let jn=0;
+const jsonp=u=>new Promise((ok,ko)=>{const cb='lise'+ ++jn,s=document.createElement('script'),end=f=>v=>{clearTimeout(k);s.remove();window[cb]=()=>{};f(v)},k=setTimeout(()=>end(ko)(Error('delai')),20000);window[cb]=end(ok);s.onerror=end(ko);s.src=u+(u.includes('?')?'&':'?')+'callback='+cb;document.head.append(s)});
+const appleGet=(u,o)=>o?.signal?.aborted?Promise.reject(Error('annulé')):jsonp(u);
+const FR=/\b(le|la|les|des|une|est|dans|et|du|qui|pour|sur|un|au|son)\b/gi,EN=/\b(the|and|of|is|with|her|his|for|to|in|you|from|this)\b/gi;
+const french=t=>(t.match(FR)||[]).length>=(t.match(EN)||[]).length;
+const big=u=>String(u||'').replace(/\/\d+x\d+bb\.(png|jpg)$/,'/600x600bb.jpg');
+const isbnIn=u=>(String(u).match(/\/(97[89]\d{10})[^/]*\.\w+\//)||[])[1]||'';
+
+async function apple(q,signal){
+  const j=await appleGet('https://itunes.apple.com/search?country=FR&lang=fr_fr&media=ebook&limit=60&term='+encodeURIComponent(q),{signal});
+  return j.results.map(r=>({title:r.trackName,author:r.artistName||'',cover:big(r.artworkUrl100),desc:plain(r.description),ebook:r.price>0?r.price:null,year:(r.releaseDate||'').slice(0,4)}))
+    .filter(b=>french(b.title+' '+b.desc)).map(make);
+}
+async function openlib(q,signal){
+  const j=await(await get('https://openlibrary.org/search.json?lang=fr&limit=40&fields=key,title,author_name,cover_i,first_publish_year,editions,editions.key,editions.title,editions.isbn,editions.cover_i,editions.language&q='+encodeURIComponent(q+' language:fre'),{signal})).json();
+  return j.docs.flatMap(d=>{
+    const e=d.editions?.docs?.[0];if(!e?.language?.includes('fre')||!e.title)return[];
+    const c=e.cover_i||d.cover_i;
+    return[make({title:e.title,author:(d.author_name||[]).slice(0,2).join(' & '),cover:c>0?`https://covers.openlibrary.org/b/id/${Number(c)}-L.jpg`:'',year:String(d.first_publish_year||'')})];
+  });
+}
+/* BnF : toutes les éditions papier, avec ISBN et prix de parution */
+async function bnf(query,n,signal){
+  const x=await(await get('https://catalogue.bnf.fr/api/SRU?version=1.2&operation=searchRetrieve&recordSchema=unimarcXchange&maximumRecords='+n+'&query='+encodeURIComponent(query),{signal},45000)).text();
+  const d=new DOMParser().parseFromString(x,'text/xml');
+  return[...d.getElementsByTagNameNS('*','record')].filter(r=>r.getAttribute('id')).flatMap(r=>{
+    const fields=[...r.getElementsByTagNameNS('*','datafield')];
+    const g=(t,c)=>fields.filter(f=>f.getAttribute('tag')===t).flatMap(f=>[...f.children].filter(s=>s.getAttribute('code')===c).map(s=>s.textContent.replace(/[\u0088\u0089\u0098\u009c]/g,'').trim()));
+    if(!g('101','a').includes('fre'))return[];
+    const title=(g('200','a')[0]||'').replace(/\s*\[.*?\]\s*/g,' ').trim();if(!title)return[];
+    const vol=[g('200','h')[0],g('200','i')[0]].filter(Boolean).join(' ');
+    const p=(g('010','d').join(' ').match(/(\d+(?:[.,]\d+)?)\s*EUR/)||[])[1];
+    const y=([...g('210','d'),...g('214','d')].join(' ').match(/(1[5-9]|20)\d\d/)||[])[0]||'';
+    const isbn=[...g('073','a'),...g('010','a')].map(i=>i.replace(/[^\dX]/gi,'')).sort((a,b)=>b.length-a.length)[0]||'';
+    const ark=r.getAttribute('id');
+    return[{title:vol?title+' - '+vol:title,author:[g('700','b')[0],g('700','a')[0]].filter(Boolean).join(' ')||(g('200','f')[0]||'').replace(/^par /,''),
+      cover:/^ark:\/12148\/\w+$/.test(ark)&&+y>1995?`https://catalogue.bnf.fr/couverture?appName=NE&idArk=${ark}&couverture=1`:'',
+      desc:g('330','a')[0]||'',isbn,price:p?parseFloat(p.replace(',','.')):null,year:y,pub:g('210','c')[0]||g('214','c')[0]||'',form:/^(rel|rl)/i.test(g('010','b')[0]||'')?'relié':'broché'}];
+  });
+}
+const clean=s=>String(s).replace(/["\\]/g,' ').trim();
+async function bnfSearch(q,signal){
+  const n=q.replace(/[\s-]/g,'');
+  const query=/^(97[89])?\d{9}[\dXx]$/.test(n)?`bib.isbn all "${n}"`:`bib.anywhere all "${clean(q)}" and bib.language any "fre" and bib.doctype any "a"`;
+  const e=await bnf(query,50,signal);
+  e.sort((a,b)=>!!b.price-!!a.price||b.year-a.year);
+  return e.map(({pub,form,price,isbn,...b})=>make({...b,isbn,price,priceYear:price?b.year:'',pub}));
+}
+async function editions(b){
+  const t=clean(b.title.replace(/\s*[([].*$/,'').split(/ [-–:] | : /)[0]),a=norm(b.author.split(/[&,;]/)[0]).split(' ').pop();
+  const e=await bnf(`bib.title all "${t}"${a?` and bib.author all "${a}"`:''} and bib.language any "fre" and bib.doctype any "a"`,60);
+  const nt=norm(t),nb=norm(b.title),near=x=>{const k=norm(x.title);return k===nb||k===nt?2:k.startsWith(nt)?1:0};
+  const uniq=new Set();
+  return e.filter(x=>x.isbn&&near(x)&&!uniq.has(x.isbn)&&uniq.add(x.isbn)).sort((x,y)=>near(y)-near(x)||!!y.price-!!x.price||y.year-x.year).slice(0,14)
+    .map(({isbn,price,year,pub,form,cover})=>({isbn,price,year,pub,form,cover}));
+}
+
+/* ---------- Morceaux d'interface ---------- */
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const cover=b=>`<span class="cov" style="--c:var(${COLORS[hash(b.id)%4]})"><span class="fake"><span>${esc(b.title)}</span><i></i></span>${web(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" decoding="async">`:''}`;
+const tag=b=>b.own?`<span class="tag" style="--t:${STATUS[b.status][1]}">${STATUS[b.status][0]}</span>`:b.buy?'<span class="tag" style="--t:var(--txt)">À acheter</span>':'';
+const rating=n=>n?`<span class="stars" aria-label="${n} sur 5">${star().repeat(n)}</span>`:'';
+const card=b=>{b=book(b.id);return`<button class="book" data-act="open" data-id="${esc(b.id)}">${cover(b)}${tag(b)}</span><strong>${esc(b.title)}</strong><small>${esc(b.author)}</small>${rating(b.rate)}</button>`};
+document.addEventListener('error',e=>{if(e.target.matches?.('.cov img'))e.target.remove()},true);
+
+function toast(msg,back){
+  undo=back||null;const t=$('#toast');t.hidden=false;
+  t.innerHTML=`<span>${esc(msg)}</span>${back?'<button data-act="undo">Annuler</button>':'<span></span>'}`;
+  clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,back?7000:3500);
+}
+
+/* ---------- Mes livres ---------- */
+function drawMine(){
+  const own=list(b=>b.own),n=k=>own.filter(b=>b.status===k).length;
+  if(filter!=='tous'&&!n(filter))filter='tous';
+  const now=filter==='tous'?own.filter(b=>b.status==='lecture').slice(0,4):[];
+  const vis=own.filter(b=>(filter==='tous'||b.status===filter)&&!now.includes(b));
+  if(filter==='tous'){const o=['lecture','pause','alire','lu'];vis.sort((a,b)=>o.indexOf(a.status)-o.indexOf(b.status))}
+  $('#mine').innerHTML=`<div class="head"><h2>Mes livres</h2></div>`+(own.length?
+    `<div class="scroll"><button class="btn ${filter==='tous'?'on':''}" data-act="filter" data-k="tous">Tous ${own.length}</button>${Object.entries(STATUS).map(([k,[l,,c]])=>`<button class="btn ${filter===k?c:''}" aria-pressed="${filter===k}" data-act="filter" data-k="${k}" ${n(k)?'':'hidden'}>${l} ${n(k)}</button>`).join('')}</div>${now.length?`<div class="now" style="margin-top:10px">${now.map(b=>`<article class="glass"><button class="book" data-act="open" data-id="${esc(b.id)}" aria-label="Fiche de ${esc(b.title)}">${cover(b)}</span></button><div><h3>${esc(b.title)}</h3><p class="soft">${esc(b.author)}</p><div class="row"><button class="btn pink" data-act="quick" data-k="lu" data-id="${esc(b.id)}">Je l'ai fini</button><button class="btn" data-act="quick" data-k="pause" data-id="${esc(b.id)}">Mettre en pause</button></div></div></article>`).join('')}</div>`:''}<div class="grid" style="margin-top:10px">${vis.map(card).join('')}</div>`
+    :`<div class="glass empty">${star()}<div><h3>Ton étagère t'attend</h3><p>Cherche un livre que tu as chez toi, ou pioche dans la bibliothèque. Touche sa couverture, puis « Je l'ai ».</p><button class="btn lime" style="margin-top:18px" data-act="go" data-to="lib">Voir la bibliothèque</button></div></div>`);
+}
+
+/* ---------- Classiques intégrés : disponibles même sans connexion ---------- */
+const coverUrl=c=>{if(!c)return'';if(c.startsWith('cb'))return`https://catalogue.bnf.fr/couverture?appName=NE&idArk=ark:/12148/${c}&couverture=1`;if(c[0]==='o')return`https://covers.openlibrary.org/b/id/${c.slice(1)}-L.jpg`;
+  const[p,u,f]=c.split('~');return`https://is1-ssl.mzstatic.com/image/thumb/Publication${p}/v4/${u.slice(0,2)}/${u.slice(2,4)}/${u.slice(4,6)}/${u}/${f}/600x600bb.jpg`};
+const CLASSIQUES=`9031|L'Étranger|Albert Camus|1942|221~577ef0d8-38fa-cf1a-ceba-2c0ead263f76~9782072376429.jpg
+9031|La Peste|Albert Camus|1947|122~546ff1eb-d2aa-b896-6361-26d0afe78983~9782072442193.jpg
+9031|Madame Bovary|Gustave Flaubert|1857|18~879ac8f4-3740-2bdd-b24c-1dee27e284a9~Copy_of_Copy_of_Copy_of_An_Autobiography_on_Overcoming_Struggle.png
+9031|Les Misérables|Victor Hugo|1862|2~288d04ba-4910-8c25-9c88-c2b37091cd27~9782013235006-X.jpg
+9031|Notre-Dame de Paris|Victor Hugo|1831|125~41f809dc-84ee-45e5-7380-276531844a55~9782253093893-001-x.jpeg
+9031|Germinal|Émile Zola|1885|cb434806702
+9031|Au Bonheur des Dames|Émile Zola|1883|cb47551276c
+9031|Le Rouge et le Noir|Stendhal|1830|cb46608232f
+9031|Bel-Ami|Guy de Maupassant|1885|cb47485901t
+9031|Le Comte de Monte-Cristo|Alexandre Dumas|1844|cb47547565s
+9031|Bonjour tristesse|Françoise Sagan|1954|cb47446064n
+9031|L'Écume des jours|Boris Vian|1947|cb46519664f
+9031|La Vie devant soi|Émile Ajar (Romain Gary)|1975|cb467888814
+9031|La Promesse de l'aube|Romain Gary|1960|124~421229da-f004-ef9f-75a2-4cfbf85b8a43~9782072492280.jpg
+9031|L'Amant|Marguerite Duras|1984|69~4d4d91e7-78d7-7891-03a2-4a0b651cf385~9782707330161.jpg
+9031|Les Années|Annie Ernaux|2008|211~fddfff24-8230-399f-e90e-2684e07cf71e~9782073129253.jpg
+9031|Au revoir là-haut|Pierre Lemaitre|2013|211~50646cf8-daa5-a2fd-b73a-030e13a054da~9782226292933.jpg
+9031|L'Élégance du hérisson|Muriel Barbery|2006|221~99fda7d3-982a-06b6-b2fb-7200c0fcea0b~9782072409844.jpg
+9031|Crime et Châtiment|Fiodor Dostoïevski|1866|126~52fe086c-5a0e-5af3-195f-aff305d5962c~1040146183.jpg
+9031|Cent ans de solitude|Gabriel García Márquez|1967|112~56708b0a-e7f3-6eeb-9738-deff15f4f803~9782021512427.jpg
+9031|Mrs Dalloway|Virginia Woolf|1925|114~b29a8b75-396a-da06-7558-06b67d1ac4ae~9782072884832.jpg
+9031|Kafka sur le rivage|Haruki Murakami|2002|221~19e7afa1-e3e5-eec1-b7f6-8566a00f3d85~9782714498885.jpg
+9031|L'Amie prodigieuse|Elena Ferrante|2011|cb45207127h
+9031|Le Portrait de Dorian Gray|Oscar Wilde|1890|o14314458
+9032|Ils étaient dix|Agatha Christie|1939|cb48577403q
+9032|Le Crime de l'Orient-Express|Agatha Christie|1934|cb486005914
+9032|Mort sur le Nil|Agatha Christie|1937|cb46779783k
+9032|Le Chien des Baskerville|Arthur Conan Doyle|1902|211~64a5a751-22d7-880a-7146-6a5ced92733a~cover.jpg
+9032|Arsène Lupin, gentleman cambrioleur|Maurice Leblanc|1907|cb47277573h
+9032|Le Mystère de la chambre jaune|Gaston Leroux|1907|cb487609909
+9032|Pars vite et reviens tard|Fred Vargas|2001|221~91639158-6e88-6845-6533-33122a8ed23e~9782878586862.jpg
+9032|La Vérité sur l'affaire Harry Quebert|Joël Dicker|2012|cb438074242
+9032|Les Hommes qui n'aimaient pas les femmes|Stieg Larsson|2005|cb43491628q
+9032|Les Rivières pourpres|Jean-Christophe Grangé|1998|~710cb9a8-3ee1-afe2-a659-d3b86babc49e~9782226233974-X.jpg
+9020|Dune|Frank Herbert|1965|cb48857695v
+9020|1984|George Orwell|1949|cb48748256q
+9020|Le Meilleur des mondes|Aldous Huxley|1932|116~7f99eea3-46b9-a22d-3c94-50c46f3e4d19~9782259316279.jpg
+9020|Fahrenheit 451|Ray Bradbury|1953|cb47303156k
+9020|Fondation|Isaac Asimov|1951|cb46935695v
+9020|Le Seigneur des anneaux|J. R. R. Tolkien|1954|cb434678806
+9020|Le Hobbit|J. R. R. Tolkien|1937|cb47563524n
+9020|La Horde du Contrevent|Alain Damasio|2004|cb47491387z
+9020|Ravage|René Barjavel|1943|cb48745997h
+9020|La Nuit des temps|René Barjavel|1968|221~f58f7a82-ae15-e972-e7a3-d9d4fba98ba6~54d16006-6998-43fa-aee5-a58eb266b00b_cover_image.jpg
+9020|La Planète des singes|Pierre Boulle|1963|cb48581687w
+9020|La Servante écarlate|Margaret Atwood|1985|115~7f06ca5b-2233-aa9f-1748-8f541512c80c~9782221259689.jpg
+9020|La Main gauche de la nuit|Ursula K. Le Guin|1969|cb46884478b
+9020|L'Assassin royal|Robin Hobb|1995|cb47271163n
+9003|Orgueil et Préjugés|Jane Austen|1813|cb48802199m
+9003|Raison et Sentiments|Jane Austen|1811|cb48856557s
+9003|Persuasion|Jane Austen|1817|cb47284917m
+9003|Jane Eyre|Charlotte Brontë|1847|cb488452863
+9003|Les Hauts de Hurlevent|Emily Brontë|1847|211~f6fc8ed4-0cb3-1006-293f-231845a65083~cover.jpg
+9003|Autant en emporte le vent|Margaret Mitchell|1936|cb46569646j
+9003|Avant toi|Jojo Moyes|2012|o15312559
+9003|Belle du Seigneur|Albert Cohen|1968|o9866284
+9026|Persepolis|Marjane Satrapi|2000|o12909206
+9026|L'Arabe du futur|Riad Sattouf|2014|o10504773
+9026|Maus|Art Spiegelman|1986|o9243286
+9026|Le Bleu est une couleur chaude|Jul Maroh|2010|122~af3617cf-5dc3-393c-1150-07ae69895edc~9782331001697-001-x.jpeg
+9026|Culottées|Pénélope Bagieu|2016|211~fcf66bdf-966e-011b-9e77-436e79fa2a66~9782075244633.jpg
+9026|Blacksad|Juan Díaz Canales & Juanjo Guarnido|2000|118~de20f23e-2dd7-483c-0ec0-8668228494f5~9781621156796.jpg
+9026|Astérix le Gaulois|René Goscinny & Albert Uderzo|1961|~10abfa10-06ff-10c6-41ed-fbeb3debf42b~9782012103603-X.jpg
+9026|One Piece|Eiichirō Oda|1997|4~977fa7fe-01f2-0d5b-2f7e-0d4d15bffdf3~9782331010156-X.jpg
+9026|Fullmetal Alchemist|Hiromu Arakawa|2001|111~04e7e076-5885-33e8-f5f4-0e705107a59e~9780316285483.jpg
+9026|Nana|Ai Yazawa|2000|211~b8391860-c9b3-9ef1-e84d-7b988b8e263a~9782413056720.jpg
+9026|Death Note|Tsugumi Ōba & Takeshi Obata|2003|116~0e6f8246-88ce-c868-8ae5-7fb070522b63~9782505032182.jpg
+9026|Fruits Basket|Natsuki Takaya|1998|123~5c519f47-79fd-2a77-e761-eca6ed27d5ac~1029881552.jpg
+11165|Hunger Games|Suzanne Collins|2008|118~ce53c570-2b74-36ab-0d42-da534a514d1e~9782266223676.jpg
+11165|Harry Potter à l'école des sorciers|J. K. Rowling|1997|221~2ef9305d-ed76-78c8-7619-415667064083~9781781105986.jpg
+11165|À la croisée des mondes|Philip Pullman|1995|o2137625
+11165|La Passe-miroir|Christelle Dabos|2013|211~150507f9-d3f2-d6d5-ccbf-58c463518c9f~9782075164252.jpg
+11165|La Quête d'Ewilan|Pierre Bottero|2003
+11165|Ellana|Pierre Bottero|2006|5~cb2bc8a3-a746-643e-944b-37855d0ddd51~9782331021305-001-X.jpeg
+11165|Nos étoiles contraires|John Green|2012|62~07773928-e480-3e0d-f320-f2b463fa8eb2~9782092543085.jpg
+11165|La Voleuse de livres|Markus Zusak|2005|o15267026
+11165|Le Labyrinthe|James Dashner|2009|o14636291
+11165|Percy Jackson, Le voleur de foudre|Rick Riordan|2005|o14630490
+10048|Dracula|Bram Stoker|1897|o10749906
+10048|Frankenstein|Mary Shelley|1818|3~9208165f-96e8-dc62-5f7a-c3be97e045bd~9782035914927-X.jpg
+10048|Ça|Stephen King|1986|o14656067
+10048|Shining|Stephen King|1977|112~435117d2-4a03-fb99-5652-6e040dc1ee22~9783838752037.jpg
+10048|Carrie|Stephen King|1974|o15091654
+10048|Misery|Stephen King|1987|221~52720aca-433b-4039-2349-0da3733bac89~9782226216212.jpg
+10048|Le Horla|Guy de Maupassant|1887|o9662389
+10048|Le Tour d'écrou|Henry James|1898|5~2636ca00-7b29-597a-b2a0-d21502e64194~cover.jpg
+10048|L'Appel de Cthulhu|H. P. Lovecraft|1928
+10048|Maison hantée|Shirley Jackson|1959|221~c44b08f0-234b-c7f6-d49f-e595ab2bb0b6~b5628c6f-d403-4a9f-b0dc-be29838b0f3e_cover_image.png
+9010|Le Petit Prince|Antoine de Saint-Exupéry|1943|cb41023439w
+9010|Matilda|Roald Dahl|1988|125~edad9df5-3033-cddd-5767-42e2f5b6ba7e~9782075028677.jpg
+9010|Charlie et la Chocolaterie|Roald Dahl|1964|o10511338
+9010|Le Petit Nicolas|René Goscinny & Sempé|1960|o15101859
+9010|Les Malheurs de Sophie|Comtesse de Ségur|1858|o6043033
+9010|Alice au pays des merveilles|Lewis Carroll|1865|o11272912
+9010|Vingt mille lieues sous les mers|Jules Verne|1870|o8236368
+9010|Momo|Michael Ende|1973|o8751329
+9010|L'Histoire sans fin|Michael Ende|1979|o14591187
+9010|Max et les Maximonstres|Maurice Sendak|1963|o2144775
+9015|Sapiens, une brève histoire de l'humanité|Yuval Noah Harari|2011|o13772836
+9015|SPQR, Histoire de l'ancienne Rome|Mary Beard|2015
+9015|Le Dimanche de Bouvines|Georges Duby|1973|o2136446
+9015|Montaillou, village occitan|Emmanuel Le Roy Ladurie|1975
+9008|Le Journal d'Anne Frank|Anne Frank|1947
+9008|Une vie|Simone Veil|2007|221~1b019930-6e48-c1ed-0ee4-df16b3daab1d~9782234066922-001-x.jpeg
+9008|Mémoires d'une jeune fille rangée|Simone de Beauvoir|1958|o14920217
+9008|Les Mots|Jean-Paul Sartre|1964|o11669687
+9008|Si c'est un homme|Primo Levi|1947
+9008|Marie-Antoinette|Stefan Zweig|1932
+9002|Le Deuxième Sexe|Simone de Beauvoir|1949|o14606925
+9002|Une chambre à soi|Virginia Woolf|1929|o2144401
+9002|Mythologies|Roland Barthes|1957|o12719889
+9002|Sorcières, la puissance invaincue des femmes|Mona Chollet|2018|o10539342
+9002|King Kong Théorie|Virginie Despentes|2006|o7257634
+9002|Surveiller et punir|Michel Foucault|1975|o966190`.split('\n').map(l=>{const[g,title,author,year,ark]=l.split('|');return{g:+g,b:make({title,author,year,cover:coverUrl(ark),desc:''})}});
+for(const b of Object.values(S.books))if(!b.cover)b.cover=seen.get(b.id)?.cover||'';
+const local=q=>{const w=norm(q).split(' ');return CLASSIQUES.map(c=>c.b).filter(b=>{const t=norm(b.title+' '+b.author);return w.every(x=>t.includes(x))})};
+
+/* ---------- Bibliothèque ---------- */
+const shelves={};
+const framed=(()=>{try{return top!==self}catch{return true}})();
+const KO=()=>`<div class="note"><p>${framed?"Tu es dans l'aperçu, qui bloque la connexion aux catalogues. Télécharge Lise et ouvre-la dans Safari ou Chrome pour avoir tous les livres et leurs couvertures.":navigator.onLine===false?"Tu n'es pas connectée à internet.":"Les catalogues en ligne ne répondent pas pour l'instant."} En attendant, voici les classiques rangés dans l'appli.</p><button class="btn" style="margin-top:12px" data-act="retry">Réessayer</button></div>`;
+async function drawLib(){
+  $('#genres').innerHTML=GENRES.map(([l,g])=>`<button class="${genre===g?'on':''}" aria-pressed="${genre===g}" data-act="genre" data-g="${g}">${l}</button>`).join('');
+  const g=genre;
+  if(!shelves[g]){
+    $('#ggrid').innerHTML='';$('#gmore').hidden=true;$('#gload').innerHTML=load('Je remplis les rayons');
+    try{
+      const j=await appleGet(`https://itunes.apple.com/fr/rss/toppaidebooks/limit=100/${g?`genre=${g}/`:''}json`);
+      shelves[g]=[].concat(j.feed.entry||[]).map(e=>{const u=e['im:image'].at(-1).label,p=+e['im:price']?.attributes?.amount;
+        return{title:e['im:name'].label,author:e['im:artist'].label,cover:big(u),desc:plain(e.summary?.label),ebook:p>0?p:null,year:(e['im:releaseDate']?.label||'').slice(0,4)}}).filter(b=>french(b.title+' '+b.desc)).map(make);
+      shelves[g]=[...new Set(shelves[g])];
+    }catch(e){console.warn('Lise, catalogue :',e);if(g===genre){$('#gload').innerHTML=KO();$('#libsub').textContent='Des classiques pour commencer';$('#ggrid').innerHTML=CLASSIQUES.filter(c=>!g||c.g===g).map(c=>card(c.b)).join('')}return}
+  }
+  if(g!==genre)return;
+  $('#gload').innerHTML='';$('#libsub').textContent='Les meilleures ventes numériques du moment en France';$('#ggrid').innerHTML=shelves[g].slice(0,shown).map(card).join('');$('#gmore').hidden=shelves[g].length<=shown;
+}
+
+/* ---------- Recherche ---------- */
+let ctl,timer,found=[],pending=0,query='';
+const GUIDE=/\b(fiche|analyse|analytique|etude|etudes|profil|commentaire|commentaires|resume|excipit|incipit|lepetitlitteraire|universalis|lecture critique|questionnaire|dossier)\b/;
+function score(b){
+  const q=norm(query),t=norm(b.title),a=norm(b.author),all=t+' '+a,w=q.split(' ').filter(x=>x.length>1);
+  let s=w.length?w.filter(x=>all.includes(x)).length/w.length*10:0;
+  if(t===q)s+=5;else if(t.startsWith(q))s+=2;
+  if(a.includes(q))s+=4;
+  const rest=w.filter(x=>!a.includes(x)).join(' ');if(rest&&(t===rest||t.replace(/^(l|le|la|les|un|une) /,'')===rest))s+=5;
+  if(GUIDE.test(all)&&!GUIDE.test(q))s-=8;
+  return s+(b.cover?1.500:0)+(b.desc?.5:0);
+}
+function drawResults(){
+  const r=[...new Set(found)].map(b=>[score(b),b]).filter(([s])=>s>4||/^\d[\d -]+[\dXx]$/.test(query)).sort((a,b)=>b[0]-a[0]).slice(0,90).map(x=>x[1]);
+  $('#rtitle').textContent=r.length?`${r.length} ${r.length>1?'livres trouvés':'livre trouvé'}`:pending?'Je cherche…':`Rien pour « ${query} »`;
+  $('#rload').innerHTML=pending?load(r.length?'La BnF ajoute encore des livres, ça peut prendre 20 secondes':'Je fouille les catalogues'):drawResults.ko?KO():'';
+  $('#rgrid').innerHTML=r.map(card).join('');
+}
+function search(q){
+  ctl?.abort();clearTimeout(timer);query=q.trim();$('#clear').hidden=!q;
+  const on=query.length>1;$('#results').hidden=!on;$('#home').hidden=on||view!=='mine';$('#lib').hidden=on||view!=='lib';$('#shop').hidden=on||view!=='shop';$('#dico').hidden=on||view!=='dico';document.body.dataset.v=view;document.querySelector('meta[name=theme-color]').content={mine:'#31BFC9',lib:'#E6539A',dico:'#DDD967',shop:'#DF7557'}[view];nav();
+  if(!on)return;
+  found=local(query);pending=3;drawResults.ko=false;drawResults();
+  timer=setTimeout(()=>{
+    const c=ctl=new AbortController(),q=query;let bad=0;
+    const run=(f,wait=0)=>new Promise(r=>setTimeout(r,wait)).then(()=>c.signal.aborted?[]:f(q,c.signal)).then(r=>{if(ctl===c)found.push(...r)},()=>bad++).finally(()=>{if(ctl!==c||c.signal.aborted)return;pending--;drawResults.ko=bad===3;drawResults()});
+    run(apple);run(openlib);run(bnfSearch,500);
+  },650);
+}
+
+/* ---------- Fiche ---------- */
+let openId=null;
+function drawSheet(){
+  const b=book(openId);if(!b)return;
+  $('#dlg').innerHTML=`<button class="btn close" data-act="close" aria-label="Fermer">×</button><div class="sheet">${cover(b)}</span><div>
+    <h3>${esc(b.title)}</h3><p class="soft" style="margin:8px 0 18px;font-weight:700">${esc([b.author,b.year].filter(Boolean).join(', '))}</p>
+    <div class="row"><button class="btn ${b.own?'lime':''}" aria-pressed="${!!b.own}" data-act="own">Je l'ai</button><button class="btn ${b.buy?'pink':''}" aria-pressed="${!!b.buy}" data-act="buy">À acheter</button></div>
+    ${b.own?`<div class="box"><h4>Où j'en suis</h4><div class="row">${Object.entries(STATUS).map(([k,[l,,c]])=>`<button class="btn ${b.status===k?c:''}" aria-pressed="${b.status===k}" data-act="status" data-k="${k}">${l}</button>`).join('')}</div></div>
+    <div class="box"><h4>Ma note</h4><div class="row rate" style="gap:2px">${[1,2,3,4,5].map(n=>`<button class="${b.rate>=n?'on':''}" data-act="rate" data-n="${n}" aria-label="${n} sur 5">${star()}</button>`).join('')}</div><label for="note">Mon avis</label><textarea class="field" id="note" placeholder="Ce que j'en ai pensé">${esc(b.note)}</textarea></div>`:''}
+    ${b.desc?`<p class="desc" tabindex="0">${esc(b.desc)}</p>`:''}
+    <div class="box" id="eds">${edsHtml(b)}</div></div></div>`;
+}
+const priceNote=b=>b.priceBy==='moi'?'Prix que tu as noté':b.price&&b.priceYear?`Prix de l'édition ${b.priceYear}, il a pu augmenter`:b.price?'Prix de parution':'';
+function edsHtml(b){
+  const e=b.eds;
+  return`<h4>Prix</h4><p>${b.price?`<b style="font:400 30px/1 Gloock,Georgia,serif">${eur(b.price)}</b> en papier. ${priceNote(b)}.`:e?'Pas de prix papier trouvé à la BnF.':''} ${b.ebook?`En numérique : <b>${eur(b.ebook)}</b>.`:''}</p>`+
+  (!e?`<div style="margin-top:10px">${b.edKo?'<button class="btn" data-act="eds">Rechercher le prix papier</button>':load('Je cherche les éditions papier (jusqu\'à 20 secondes)')}</div>`:e.length?`<label for="ed">Choisir l'édition</label><select class="field" id="ed">${e.map(x=>`<option value="${esc(x.isbn)}" ${x.isbn===b.isbn?'selected':''}>${esc([x.pub,x.year,x.form,x.price?eur(x.price):'prix inconnu'].filter(Boolean).join(', '))}</option>`).join('')}</select>`:'');
+}
+const pick=(b,x)=>{b.isbn=x.isbn;if(b.priceBy!=='moi'){b.price=x.price;b.priceYear=x.year}};
+const busy=new Set();
+async function loadEds(id){
+  let b=book(id);if(!b||b.eds||busy.has(id))return;busy.add(id);b.edKo=false;
+  let e;try{e=await editions(b)}catch{}
+  busy.delete(id);b=book(id);if(!b)return;
+  if(e){b.eds=e;const x=e.find(x=>x.isbn===b.isbn)||e[0];if(x&&(!b.price||!b.isbn))pick(b,x);if(!b.cover)b.cover=e.find(x=>x.cover)?.cover||''}else b.edKo=true;
+  if(S.books[id])save();
+  if(openId===id&&$('#eds'))$('#eds').innerHTML=edsHtml(b);
+  if(b.buy&&view==='shop'&&!$('#shop').contains(document.activeElement))drawShop();
+}
+function openBook(id){openId=id;drawSheet();if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;loadEds(id)}
+/* Toute modification passe par ici : elle garde de quoi annuler */
+function change(id,fn,msg){
+  const src=book(id);if(!src)return;const before=S.books[id]?JSON.stringify(S.books[id]):null;
+  const b={...src};fn(b);b.at=S.books[id]?.at||Date.now();
+  if(b.own||b.buy)S.books[id]=b;else{delete S.books[id];seen.set(id,{...b,rate:0,note:'',status:null})}
+  save();redraw();
+  if(msg)toast(msg,()=>{if(before)S.books[id]=JSON.parse(before);else{delete S.books[id];seen.set(id,{...src,own:false,buy:false})}save();redraw()});
+}
+function redraw(){
+  drawMine();if(shelves[genre])drawLib();else if($('#ggrid').children.length)$('#ggrid').innerHTML=CLASSIQUES.filter(c=>!genre||c.g===genre).map(c=>card(c.b)).join('');if(!$('#results').hidden)drawResults();if(view==='shop')drawShop();if($('#dlg').open&&openId)drawSheet();nav();
+}
+
+/* ---------- À acheter ---------- */
+const places={};
+function drawShop(){
+  const buy=list(b=>b.buy);if(!S.books[sel]?.buy)sel=buy[0]?.id||null;
+  const tot=buy.reduce((s,b)=>s+(b.price||0),0),miss=buy.filter(b=>!b.price).length;
+  $('#shop').innerHTML=`<div class="head"><h2>À acheter</h2></div>`+`<div class="cols"><div class="glass panel">${buy.length?
+    `<div class="total"><span>${buy.length} livre${buy.length>1?'s':''}${miss?`, dont ${miss} sans prix`:''}</span><b>${eur(tot)}</b></div>`+buy.map(b=>`<article class="item ${b.id===sel?'sel':''}"><button data-act="open" data-id="${esc(b.id)}" aria-label="Fiche de ${esc(b.title)}">${cover(b)}</span></button><div><strong>${esc(b.title)}</strong><span class="soft">${esc(b.author)}</span>
+      <div class="row"><span class="price"><input inputmode="decimal" data-price="${esc(b.id)}" aria-label="Prix de ${esc(b.title)}" value="${b.price?b.price.toFixed(2).replace('.',','):''}" placeholder="?">€</span><span class="soft" style="flex:1 1 130px;font-size:15px;line-height:1.3">${priceNote(b)||(b.eds||b.edKo?'Prix papier non trouvé, tu peux le noter':'Recherche du prix…')}</span></div>
+      <div class="row"><button class="btn ${b.id===sel?'turq':''}" data-act="sel" data-id="${esc(b.id)}">Où le trouver</button><button class="btn" data-act="got" data-id="${esc(b.id)}">Je l'ai acheté</button><button class="btn" data-act="drop" data-id="${esc(b.id)}">Retirer</button></div></div></article>`).join('')
+    :`<div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:18px"><div><h3>Aucune envie notée</h3><p style="margin-top:8px">Touche la couverture d'un livre, puis « À acheter ». Son prix s'ajoutera ici.</p></div></div>`}</div>
+  <div class="glass panel"><h3 id="where">Où acheter à ${esc(S.city.nom)}</h3><label for="city">Ma ville</label><input class="field" id="city" autocomplete="off" placeholder="Changer de ville"><div class="sug" id="sug"></div>${stockHtml(S.books[sel])}
+    <div class="row" style="margin-top:14px"><button class="btn ${kind==='books'?'on':''}" data-act="kind" data-k="books">Librairies</button><button class="btn ${kind==='library'?'on':''}" data-act="kind" data-k="library">Bibliothèques</button></div><div id="places" style="margin-top:12px"></div></div></div>`;
+  drawPlaces();buy.forEach(b=>{if(!b.eds&&!b.edKo)loadEds(b.id)});
+}
+function stockHtml(b){
+  if(!b)return'';
+  const k=b.isbn||b.title+' '+b.author;
+  return`<div class="stock"><span>Voir le prix du jour et le stock de « ${esc(b.title)} »</span><div class="row">${/^33/.test(S.city.code)?`<a class="btn" target="_blank" rel="noopener" href="https://www.mollat.com/Recherche?requete=${encodeURIComponent(k)}">Chez Mollat</a>`:''}${b.isbn?.length===13?`<a class="btn" target="_blank" rel="noopener" href="https://www.placedeslibraires.fr/livre/${esc(b.isbn)}">Place des libraires</a>`:''}${b.isbn?`<button class="btn" data-act="copy" data-t="${esc(b.isbn)}">Copier l'ISBN</button>`:''}</div></div>`;
+}
+async function fetchPlaces(code,k){
+  const id=code+k;if(places[id])return places[id];
+  const q=`[out:json][timeout:25];area["ref:INSEE"="${code}"][boundary=administrative]->.a;nwr[${k==='books'?'shop=books':'amenity=library'}](area.a);out center tags;`;
+  let j;for(const h of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'])try{j=await(await get(h,{method:'POST',body:new URLSearchParams({data:q})},28000)).json();break}catch{}
+  if(!j)throw Error();
+  const names=new Set();
+  return places[id]=j.elements.map(e=>e.tags||{}).filter(t=>t.name).map(t=>({n:t.name,a:[t['addr:housenumber'],t['addr:street']||t['contact:street']].filter(Boolean).join(' '),w:web(t.website||t['contact:website']),p:t.phone||t['contact:phone']||''}))
+    .filter(p=>{const x=norm(p.n+p.a);return!names.has(x)&&names.add(x)}).sort((a,b)=>/mollat/i.test(b.n)-/mollat/i.test(a.n)||!!b.w-!!a.w||a.n.localeCompare(b.n,'fr'));
+}
+async function drawPlaces(){
+  const c=S.city,k=kind,el=$('#places');if(!places[c.code+k])el.innerHTML=load(`Je fais le tour de ${esc(c.nom)}`);
+  let p;try{p=await fetchPlaces(c.code,k)}catch{}
+  if(c!==S.city||k!==kind||!$('#places'))return;
+  const what=k==='books'?'librairie':'bibliothèque';
+  $('#places').innerHTML=!p?`<p>La carte ne répond pas pour l'instant.</p><button class="btn" style="margin-top:10px" data-act="places">Réessayer</button>`:!p.length?`<p>Aucune ${what} répertoriée à ${esc(c.nom)}. Essaie une ville voisine.</p>`:
+    `<p class="soft" style="padding-bottom:12px">${p.length} ${what}${p.length>1?'s':''} à ${esc(c.nom)}. Demande-leur si le livre est en rayon.</p>`+p.slice(0,allPlaces?999:7).map(x=>`<div class="place"><strong>${esc(x.n)}</strong>${x.a?`<span class="soft">${esc(x.a)}</span>`:''}<div class="row"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([x.n,x.a,c.nom].filter(Boolean).join(' '))}">Itinéraire</a>${x.w?`<a target="_blank" rel="noopener" href="${esc(x.w)}">Site</a>`:''}${x.p?`<a href="tel:${esc(x.p.split(';')[0].replace(/[^+\d]/g,''))}">${esc(x.p.split(';')[0])}</a>`:''}</div></div>`).join('')+(p.length>7&&!allPlaces?`<div class="more" style="margin-top:8px"><button class="btn" data-act="allplaces">Voir les ${p.length}</button></div>`:'');
+}
+let ct,sugs=[];
+function suggest(v){
+  clearTimeout(ct);if(v.trim().length<2){$('#sug').innerHTML='';return}
+  ct=setTimeout(async()=>{
+    try{sugs=await(await get('https://geo.api.gouv.fr/communes?boost=population&limit=5&fields=nom,code,codeDepartement&'+(/^\d{5}$/.test(v.trim())?'codePostal=':'nom=')+encodeURIComponent(v.trim()))).json()}catch{sugs=[]}
+    if($('#sug')&&$('#city').value===v)$('#sug').innerHTML=sugs.map((c,i)=>`<button class="btn" data-act="city" data-i="${i}">${esc(c.nom)} (${esc(c.codeDepartement)})</button>`).join('')||'<p>Ville introuvable, vérifie l\'orthographe.</p>';
+  },250);
+}
+
+/* ---------- Dico : Dico des Ados (mots simples), puis Wiktionnaire ---------- */
+const MOTS=`éphémère|adjectif|Qui dure très peu de temps.|Une bulle de savon est éphémère.|passager, bref
+oxymore|nom masculin|Deux mots de sens opposé mis côte à côte pour faire un effet.|« Un silence assourdissant » est un oxymore.|
+incipit|nom masculin|Le tout début d'un roman.|L'incipit donne envie de lire la suite.|début
+mélancolie|nom féminin|Une tristesse douce, sans raison précise.|La pluie la remplit de mélancolie.|tristesse, spleen
+candide|adjectif|Qui croit facilement tout le monde, sans voir le mal.|Son sourire candide a touché tout le monde.|naïf, innocent
+crépuscule|nom masculin|Le moment où le soleil vient de se coucher.|Ils sont rentrés au crépuscule.|tombée du jour
+onirique|adjectif|Qui ressemble à un rêve.|Ce film a une ambiance onirique.|rêveur, irréel
+sérendipité|nom féminin|Le fait de trouver une bonne chose par hasard, en cherchant autre chose.|Il a découvert ce livre par sérendipité.|heureux hasard
+ellipse|nom féminin|Un moment que l'histoire saute sans le raconter.|Après l'ellipse, l'héroïne a dix ans de plus.|saut dans le temps
+narrateur|nom masculin|La voix qui raconte l'histoire dans un livre.|Le narrateur n'est pas toujours l'auteur.|conteur
+résilience|nom féminin|La force de se relever après une épreuve.|Sa résilience impressionne ses amis.|force
+volubile|adjectif|Qui parle beaucoup et vite.|Il devient volubile quand on parle de cinéma.|bavard
+taciturne|adjectif|Qui parle très peu.|Le vieux marin était taciturne.|silencieux
+lueur|nom féminin|Une lumière faible.|La lueur d'une bougie suffisait pour lire.|clarté
+désuet|adjectif|Qui n'est plus à la mode, un peu vieux.|Elle aime les robes au charme désuet.|démodé, vieillot
+épilogue|nom masculin|La partie finale, après la fin de l'histoire.|L'épilogue raconte ce que deviennent les héros.|conclusion
+métaphore|nom féminin|Une comparaison sans utiliser le mot « comme ».|« La vie est un voyage » est une métaphore.|image
+euphémisme|nom masculin|Une façon plus douce de dire une chose dure.|Dire « il nous a quittés » est un euphémisme.|
+énigmatique|adjectif|Difficile à comprendre, plein de mystère.|Elle a répondu par un sourire énigmatique.|mystérieux
+flâner|verbe|Se promener lentement, sans but.|J'adore flâner sur les quais.|se balader
+murmure|nom masculin|Un bruit de voix très bas et doux.|On entendait le murmure de la rivière.|chuchotement
+utopie|nom féminin|Un monde imaginaire où tout serait parfait.|Une ville sans voitures n'est plus une utopie.|idéal
+dystopie|nom féminin|Une histoire située dans un monde futur où tout va mal.|« 1984 » est une dystopie célèbre.|
+exaltation|nom féminin|Une joie ou une émotion très forte.|Elle dansait avec exaltation.|enthousiasme
+péripétie|nom féminin|Un événement inattendu qui change l'histoire.|Le roman est plein de péripéties.|rebondissement
+nostalgie|nom féminin|Le regret doux d'un moment passé.|Cette chanson me donne la nostalgie de l'été.|regret
+allégorie|nom féminin|Une idée représentée par un personnage ou une image.|La femme aux yeux bandés est une allégorie de la justice.|symbole
+insolite|adjectif|Étonnant, car on n'en a pas l'habitude.|Ils ont dormi dans un endroit insolite, un phare.|étrange, surprenant
+opiniâtre|adjectif|Qui ne lâche jamais, qui continue malgré tout.|Une chercheuse opiniâtre a fini par trouver.|tenace, têtu
+frugal|adjectif|Simple et en petite quantité, pour un repas.|Il a pris un repas frugal, du pain et une pomme.|léger, simple
+clair-obscur|nom masculin|Un fort contraste entre la lumière et l'ombre.|Ce tableau joue sur le clair-obscur.|
+huis clos|nom masculin|Une histoire qui se passe dans un seul lieu fermé.|Ce polar est un huis clos dans un train.|`.split('\n').map(l=>{const[m,c,d,e,s]=l.split('|');return{mot:m,cls:c,defs:[{d,e}],syn:s?s.split(', '):[],contr:[],src:''}});
+let word=MOTS[Math.floor(Date.now()/864e5)%MOTS.length],wstate='',wq='',near=[],wt,wn=0;
+const wiki=t=>String(t||'').replace(/<ref[^>]*>.*?<\/ref>|<[^>]+>/gs,'').replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/'{2,}/g,'').trim();
+const api=(h,q)=>get(`https://${h}/w/api.php?origin=*&format=json&${q}`,{},15000).then(r=>r.json());
+const cut=t=>wiki(t).split(',').map(x=>x.trim()).filter(x=>/^[\p{L}]/u.test(x)).slice(0,6);
+function readAdo(t,mot){
+  const parts=t.split(/\{\{Article\s*\n/).slice(1).map(a=>{const f={};let k;for(const l of a.split(/\n\}\}/)[0].split('\n')){const m=l.match(/^\|\s*([^=|]+?)\s*=(.*)$/);if(m){k=m[1];f[k]=m[2]}else if(k)f[k]+='\n'+l}return f}).filter(f=>f.def);
+  if(!parts.length)return null;
+  const lines=x=>String(x||'').split('\n').map(l=>wiki(l.replace(/^[#*:\s]+/,''))).filter(Boolean);
+  const all=parts.flatMap(f=>{const e=lines(f.ex);return lines(f.def).map((d,i)=>({d,e:e[i]||''}))});
+  return{mot,cls:wiki(parts[0].classe),defs:all.slice(0,4),syn:cut(parts[0].syn),contr:cut(parts[0].contr),src:'ado'};
+}
+function readWikt(html,mot){
+  const d=new DOMParser().parseFromString(html,'text/html'),out=[];let fr=false,cls='';
+  for(const n of d.querySelectorAll('h2,h3,ol')){
+    if(n.tagName==='H2')fr=!!n.querySelector('#fr,[id="Français"]')||n.id==='Français';
+    else if(!fr)continue;
+    else if(n.tagName==='H3')cls=n.textContent.replace(/\[.*/,'').trim();
+    else if(!n.closest('li')&&/nom|verbe|adjectif|adverbe|interjection|locution|préposition|pronom|conjonction/i.test(cls)){
+      for(const li of n.children){const e=li.querySelector('.example q,.example i,ul i')?.textContent.trim()||'';const c=li.cloneNode(true);c.querySelectorAll('ul,ol,dl,sup,style').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();if(t)out.push({d:t,e:e.length<170&&!/manquant/.test(e)?e:'',c:cls})}
+    }
+  }
+  return out.length?{mot,cls:out[0].c,defs:out.slice(0,3).map(({d,e})=>({d,e})),syn:[(out[0].d.match(/^(?:Variante|Pluriel|Féminin|Masculin|Synonyme|Participe|[A-ZÀ-Ý][\p{L} ]+ (?:personne|pluriel|singulier))\b.* (?:de|d’|du verbe)\s*([\p{L}-]+)\.$/u)||[])[1]].filter(Boolean),contr:[],src:'wikt'}:null;
+}
+async function lookup(q){
+  q=q.trim().replace(/\s+/g,' ');if(!q)return;const n=++wn;wq=q;const low=q.toLowerCase(),e=encodeURIComponent;
+  const own=S.words[low]||MOTS.find(m=>m.mot===low);
+  if(own){word=own;wstate='';return drawDico()}
+  wstate='load';drawDico();let w=null,ko=0;
+  for(const t of new Set([low.replace(/'/g,'’'),q]))if(!w)try{const j=await api('fr.dicoado.org','action=parse&prop=wikitext&redirects=1&page='+e(t));if(j.parse)w=readAdo(j.parse.wikitext['*'],j.parse.title)}catch{ko++}
+  if(n!==wn)return;
+  for(const t of new Set([low.replace(/'/g,'’'),q]))if(!w)try{const j=await api('fr.wiktionary.org','action=parse&prop=text&disablelimitreport=1&redirects=1&page='+e(t));if(j.parse)w=readWikt(j.parse.text['*'],j.parse.title)}catch{ko++}
+  near=[];if(!w&&!ko)try{near=(await api('fr.wiktionary.org','action=query&list=search&srlimit=6&srnamespace=0&srsearch='+e(low+'~'))).query.search.map(x=>x.title).filter(x=>x!==low)}catch{}
+  if(n!==wn)return;
+  if(w){word=w;wstate=''}else wstate=ko?'ko':'none';
+  drawDico();
+}
+function drawDico(){
+  const w=word,k=S.words[w.mot.toLowerCase()],today=wstate===''&&!$('#q').value,kept=Object.values(S.words).sort((a,b)=>b.at-a.at);
+  const chip=(l,a)=>a?.length?`<div class="chips"><span>${l}</span>${a.map(x=>`<button class="btn" data-act="word" data-m="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'';
+  $('#dico').innerHTML=`<article class="word" aria-live="polite">${wstate==='load'?`<h2>${esc(wq)}</h2>${load('Je cherche une définition simple')}`:
+    wstate?`<h2>${esc(wq)}</h2><p style="font-size:20px;font-weight:700;margin-top:14px">${wstate==='ko'?'Le dictionnaire ne répond pas pour l\'instant. Réessaie dans un moment.':'Je ne trouve pas ce mot. Vérifie l\'orthographe, ou essaie sans pluriel ni accord.'}</p>${chip('Peut-être',near)}<div class="chips"><button class="btn ink" data-act="other">Montre-moi un autre mot</button></div>`:
+    `<h2>${esc(w.mot)}</h2><p class="cls">${esc(w.cls)}</p><ol>${w.defs.map(x=>`<li>${esc(x.d)}${x.e?`<q>${esc(x.e.replace(/^«\s*|\s*»$/g,m=>x.e.match(/«/g)?.length===1&&/^«.*»$/.test(x.e)?'':m))}</q>`:''}</li>`).join('')}</ol>${chip('Proche de',w.syn)}${chip('Contraire de',w.contr)}
+    <div class="chips" style="margin-top:26px"><button class="btn ink" data-act="keep">${k?'Retirer de mes mots':'Garder ce mot'}</button><button class="btn" data-act="other">Un autre mot</button></div>${w.src?`<p class="src">D'après <a target="_blank" rel="noopener" href="${w.src==='ado'?'https://fr.dicoado.org/dico/':'https://fr.wiktionary.org/wiki/'}${encodeURIComponent(w.mot)}">${w.src==='ado'?'le Dico des Ados':'le Wiktionnaire'}</a>, licence CC BY-SA</p>`:''}`}</article>
+    <h3>Mes mots</h3>${kept.length?`<div class="kept">${kept.map(x=>`<button class="glass" data-act="word" data-m="${esc(x.mot)}"><strong>${esc(x.mot)}</strong><span>${esc(x.defs[0]?.d)}</span></button>`).join('')}</div>`:'<p class="soft">Les mots que tu gardes se rangent ici, même sans connexion.</p>'}`;
+}
+const wordInput=v=>{clearTimeout(wt);$('#clear').hidden=!v;if(v.trim().length>1)wt=setTimeout(()=>lookup(v),700)};
+
+/* ---------- Navigation et clics ---------- */
+function nav(){
+  const n=list(b=>b.buy).length,m=$('#nbuy');m.hidden=!n;m.textContent=n;
+  const cur=$('#results').hidden?view:'';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.to===cur));
+}
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!$('#dlg').open){S=JSON.parse(e.newValue);redraw()}});
+const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function go(to){
+  $('#q').value='';view=to;search('');$('#q').placeholder=to==='dico'?'Quel mot cherches-tu ?':'Titre, auteur ou ISBN';$('#q').ariaLabel=to==='dico'?'Chercher un mot':'Chercher un livre';if(to==='shop')drawShop();if(to==='dico')drawDico();scrollTo(0,0);nav();
+}
+function manual(){
+  openId=null;$('#dlg').innerHTML=`<button class="btn close" data-act="close" aria-label="Fermer">×</button><form id="mform"><h3 style="font-size:32px;padding-right:52px">Ajouter un livre</h3><label for="mt">Titre</label><input class="field" id="mt" required value="${esc(query)}"><label for="ma">Auteur ou autrice</label><input class="field" id="ma"><label for="mp">Prix, si tu le connais</label><input class="field" id="mp" inputmode="decimal"><div class="row" style="margin-top:20px"><button class="btn lime" value="own">Je l'ai</button><button class="btn pink" value="buy">À acheter</button></div></form>`;$('#dlg').showModal();
+}
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return n>0&&n<10000?Math.round(n*100)/100:null};
+const ACT={
+  word:d=>{$('#q').value='';$('#clear').hidden=true;lookup(d.m);scrollTo({top:0,behavior:smooth})},
+  other:()=>{let m;do m=MOTS[Math.random()*MOTS.length|0];while(m.mot===word.mot);wn++;word=m;wstate='';$('#q').value='';$('#clear').hidden=true;drawDico()},
+  keep:()=>{const k=word.mot.toLowerCase(),w=word,h=S.words[k];if(h)delete S.words[k];else S.words[k]={...w,at:Date.now()};save();drawDico();toast(h?'Mot retiré':'Mot gardé',()=>{if(h)S.words[k]=h;else delete S.words[k];save();drawDico()})},
+  go:d=>go(d.to),open:d=>openBook(d.id),close:()=>$('#dlg').close(),manual,
+  filter:d=>{filter=d.k;drawMine()},genre:d=>{genre=d.g?+d.g:'';shown=24;drawLib()},gmore:()=>{shown+=24;drawLib()},
+  retry:()=>{if(!$('#results').hidden)search($('#q').value);else drawLib()},
+  own:()=>{const h=book(openId).own;change(openId,b=>{b.own=!h;if(!h){b.status=b.status||'alire';b.buy=false}},h?'Retiré de mes livres':'Ajouté à mes livres')},
+  buy:()=>{const h=book(openId).buy;change(openId,b=>{b.buy=!h;if(!h)b.own=false},h?'Retiré de la liste':'Ajouté à la liste d\'achats')},
+  status:d=>change(openId,b=>b.status=d.k),rate:d=>change(openId,b=>b.rate=b.rate===+d.n?0:+d.n),
+  quick:d=>{change(d.id,b=>b.status=d.k,d.k==='lu'?'Livre fini, bravo':'Mis en pause');if(d.k==='lu')openBook(d.id)},
+  eds:()=>{const b=book(openId);b.edKo=false;$('#eds').innerHTML=edsHtml(b);loadEds(openId)},
+  sel:d=>{sel=d.id;drawShop();if(innerWidth<=860)$('#where').scrollIntoView({behavior:smooth})},
+  got:d=>change(d.id,b=>{b.buy=false;b.own=true;b.status=b.status||'alire'},'Bien joué, il rejoint tes livres'),
+  drop:d=>change(d.id,b=>b.buy=false,'Retiré de la liste'),
+  kind:d=>{kind=d.k;allPlaces=false;drawShop()},places:drawPlaces,allplaces:()=>{allPlaces=true;drawPlaces()},
+  city:d=>{const c=sugs[d.i];S.city={nom:c.nom,code:c.code};allPlaces=false;save();drawShop()},
+  copy:d=>navigator.clipboard.writeText(d.t).then(()=>toast('ISBN copié'),()=>toast('ISBN : '+d.t)),
+  undo:()=>{const u=undo;$('#toast').hidden=true;u?.()},
+  export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='lise-mes-livres.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},
+  import:()=>$('#file').click()
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act](b.dataset);else if(e.target===$('#dlg')){const r=$('#dlg').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#dlg').close()}});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q')view==='dico'?wordInput(t.value):search(t.value);if(t.id==='city')suggest(t.value);
+  if(t.id==='note'&&S.books[openId]){S.books[openId].note=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='ed'){const x=book(openId).eds.find(x=>x.isbn===t.value);change(openId,b=>{b.priceBy='';pick(b,x)});if(!S.books[openId]){pick(book(openId),x);$('#eds').innerHTML=edsHtml(book(openId))}}
+  if(t.dataset.price){const p=num(t.value);change(t.dataset.price,b=>{b.price=p;b.priceBy=p?'moi':'';b.priceYear=''})}
+  if(t.id==='file'&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d.books||typeof d.books!=='object')throw 0;const old=S,ok={};
+    for(const [id,b] of Object.entries(d.books))if(b&&typeof b.title==='string'&&(b.own||b.buy))ok[id]={...b,id,author:String(b.author||''),status:STATUS[b.status]?b.status:'alire',rate:Math.min(5,Math.max(0,b.rate|0)),price:num(b.price),ebook:num(b.ebook),eds:Array.isArray(b.eds)?b.eds:undefined,at:+b.at||0};
+    const mots={};for(const [k,w] of Object.entries(d.words||{}))if(w&&typeof w.mot==='string'&&Array.isArray(w.defs))mots[k]={mot:w.mot,cls:String(w.cls||''),defs:w.defs.map(x=>({d:String(x?.d||''),e:String(x?.e||'')})),syn:[].concat(w.syn||[]).map(String),contr:[].concat(w.contr||[]).map(String),src:w.src==='ado'||w.src==='wikt'?w.src:'',at:+w.at||0};
+    S={books:{...S.books,...ok},words:{...S.words,...mots},city:/^\w{5}$/.test(d.city?.code)?{nom:String(d.city.nom),code:d.city.code}:S.city};save();redraw();toast('Copie reprise',()=>{S=old;save();redraw()})}).catch(()=>toast("Ce fichier n'est pas une copie de Lise")).finally(()=>t.value='')});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='mform'){
+  const b=make({title:$('#mt').value.trim(),author:$('#ma').value.trim(),cover:'',desc:''}),p=num($('#mp').value),k=e.submitter?.value||'own';if(!b.title)return;
+  $('#dlg').close();change(b.id,x=>{x[k]=true;x[k==='own'?'buy':'own']=false;x.status=x.status||'alire';if(p){x.price=p;x.priceBy='moi'}},k==='own'?'Ajouté à mes livres':'Ajouté à la liste d\'achats')}else{if(view==='dico'){clearTimeout(wt);lookup($('#q').value)}$('#q').blur()}});
+$('#clear').onclick=()=>{$('#q').value='';if(view==='dico'){clearTimeout(wt);$('#clear').hidden=true}else search('');$('#q').focus()};
+$('#dlg').addEventListener('close',()=>openId=null);
+
+/* ---------- Étoiles du décor ---------- */
+$('#sky').innerHTML=[[97,26,88,'s1'],[2,82,64,'txt'],[86,8,26,'txt']]
+  .map(([x,y,s,c],i)=>`<svg viewBox="0 0 24 24" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;margin:-${s/2}px;fill:var(--${c});animation-delay:-${i*1.7}s"><use href="#star"/></svg>`).join('');
+
+/* ---------- Réfraction : bords de verre qui courbent l'image (Chrome, Edge) ---------- */
+if(navigator.userAgentData?.brands?.some(b=>/Chromium/.test(b.brand))){
+  const lens=(el,i)=>{const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w)return;const r=h/2,e=h*.16;
+    const map=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient></defs><rect width="100%" height="100%"/><rect width="100%" height="100%" rx="${r}" fill="url(#x)"/><rect width="100%" height="100%" rx="${r}" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${e}" y="${e}" width="${w-2*e}" height="${h-2*e}" rx="${r}" fill="rgb(128,0,128)" style="filter:blur(${e*.6}px)"/></svg>`;
+    let f=document.getElementById('lens'+i);if(!f){f=document.createElementNS('http://www.w3.org/2000/svg','filter');f.id='lens'+i;$('#lenses').append(f)}
+    for(const[k,v]of Object.entries({x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'}))f.setAttribute(k,v);
+    f.innerHTML=`<feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-70" xChannelSelector="R" yChannelSelector="B"/>`;
+    el.style.backdropFilter=`url(#lens${i}) blur(7px) saturate(1.7)`};
+  const ro=new ResizeObserver(es=>es.forEach(e=>lens(e.target,e.target.tagName)));ro.observe($('nav'));ro.observe($('#bar form'));
+}
+document.body.dataset.v=view;drawMine();drawLib();nav();
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
