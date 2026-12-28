@@ -56,6 +56,8 @@ body[data-v=shop]{--p:var(--clown);--a:var(--pink);--b:var(--lime);--s1:var(--li
 
 <style>
 header{padding-top:calc(22px + env(safe-area-inset-top))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#acct{font-size:16px;min-height:44px;padding-inline:17px}#acct::before{content:"";width:11px;height:11px;border-radius:9px;background:var(--c,var(--clown));flex:none}
 header h1{font-size:clamp(34px,5vw,46px);display:flex;align-items:center;gap:10px}
 header h1 svg{width:1.25em;height:1.25em}
 #bar{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:20;margin-top:18px}
@@ -124,7 +126,7 @@ h2{display:flex;align-items:center;gap:6px}
 footer{margin-top:70px;font-size:15px}
 footer .glass{padding:22px 26px;display:grid;gap:14px}
 </style>
-<header class="wrap"><h1><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13.500c0-1.300 1-2.200 2.300-2.100 6.200.4 11.700 1.700 16.700 4.800 5-3.100 10.500-4.400 16.700-4.800 1.300-.1 2.300.8 2.300 2.100V36c0 1.200-.9 2-2.100 2.100-6 .4-11.600 1.400-16.900 4.400-5.300-3-10.900-4-16.900-4.400C5.900 38 5 37.200 5 36z" fill="#E6539A"/><path d="M24 14.500C19.700 10.200 14.500 8 9.200 7.500c-.9-.1-1.700.6-1.700 1.500v23c0 .9.700 1.500 1.500 1.600C14.700 34 19.900 35.500 24 39z" fill="#FFFDF0"/><path d="M24 14.500C28.300 10.200 33.500 8 38.800 7.500c.9-.1 1.700.6 1.700 1.500v23c0 .9-.7 1.500-1.500 1.600C33.300 34 28.100 35.500 24 39z" fill="#DDD967"/><path d="M12 15c3 .5 5.600 1.700 8 3.500M12 21c3 .5 5.600 1.700 8 3.500M36 15c-3 .5-5.600 1.700-8 3.500M36 21c-3 .5-5.600 1.700-8 3.500" fill="none" stroke="#085361" stroke-width="2" stroke-linecap="round"/></svg>Lise</h1></header>
+<header class="wrap"><h1><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13.500c0-1.300 1-2.200 2.300-2.100 6.200.4 11.700 1.700 16.700 4.800 5-3.100 10.500-4.400 16.700-4.800 1.300-.1 2.300.8 2.300 2.100V36c0 1.200-.9 2-2.100 2.100-6 .4-11.600 1.400-16.900 4.400-5.300-3-10.900-4-16.900-4.400C5.900 38 5 37.200 5 36z" fill="#E6539A"/><path d="M24 14.500C19.700 10.200 14.500 8 9.200 7.500c-.9-.1-1.700.6-1.700 1.500v23c0 .9.700 1.500 1.500 1.600C14.700 34 19.900 35.500 24 39z" fill="#FFFDF0"/><path d="M24 14.500C28.300 10.200 33.500 8 38.800 7.500c.9-.1 1.700.6 1.700 1.500v23c0 .9-.7 1.500-1.500 1.600C33.300 34 28.100 35.500 24 39z" fill="#DDD967"/><path d="M12 15c3 .5 5.600 1.700 8 3.500M12 21c3 .5 5.600 1.700 8 3.500M36 15c-3 .5-5.600 1.700-8 3.500M36 21c-3 .5-5.600 1.700-8 3.500" fill="none" stroke="#085361" stroke-width="2" stroke-linecap="round"/></svg>Lise</h1><button class="btn" id="acct" data-act="account">Me connecter</button></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1.050 8.100 3.900 10.950 12 12-8.100 1.050-10.950 3.900-12 12-1.050-8.100-3.900-10.950-12-12 8.100-1.050 10.950-3.900 12-12z"/></symbol></svg>
 <div id="bar" class="wrap"><form class="glass" role="search">
   <svg class="loupe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg>
@@ -189,9 +191,9 @@ label{font-weight:800;display:block;margin:12px 0 6px}
   <section id="dico" hidden></section>
   <section id="shop" hidden></section>
   <footer><div class="glass">
-    <p>Ton étagère est enregistrée dans ce navigateur, sur cet appareil. Fais une copie de temps en temps pour ne rien perdre, ou pour la passer sur un autre appareil.</p>
+    <p id="foot"></p>
     <div class="row"><button class="btn" data-act="export">Sauvegarder une copie</button><button class="btn" data-act="import">Reprendre une copie</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-    <p>Livres : BnF, Apple Books, Open Library. Définitions : Dico des Ados et Wiktionnaire, licence CC BY-SA. Librairies et bibliothèques : © contributeurs OpenStreetMap. Villes : geo.api.gouv.fr.</p>
+    <p>Livres : BnF, Apple Books, Open Library. Définitions : Dico des Ados et Wiktionnaire, licence CC BY-SA. Librairies et bibliothèques : © contributeurs OpenStreetMap. Villes : geo.api.gouv.fr. Compte et synchro : Supabase.</p>
   </div></footer>
 </main>
 
@@ -201,6 +203,7 @@ label{font-weight:800;display:block;margin:12px 0 6px}
 <dialog id="dlg" class="glass" aria-label="Fiche du livre"></dialog>
 <div id="toast" role="status" hidden></div>
 
+<script src="supabase.js"></script>
 <script>
 {
 /* ---------- Outils ---------- */
@@ -219,13 +222,49 @@ const STATUS={lecture:['Lecture','var(--turq)','turq'],pause:['En pause','var(--
 const GENRES=[['Tout',''],['Romans',9031],['Policier',9032],['SF et fantasy',9020],['Romance',9003],['BD et mangas',9026],['Jeunes adultes',11165],['Horreur',10048],['Jeunesse',9010],['Histoire',9015],['Biographies',9008],['Société',9002]];
 
 /* ---------- Données ---------- */
-const KEY='lise:v1';
-let S={books:{},words:{},city:{nom:'Bordeaux',code:'33063'}};
-try{const x=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('quatrieme:v1'));if(x?.books)S={...S,...x}}catch{}
+/* Sans compte : 'lise:v1'. Avec un compte : 'lise:v1:<identifiant>', qui sert aussi de copie hors connexion */
+const GUEST='lise:v1',blank=()=>({books:{},words:{},gone:{},city:{nom:'Bordeaux',code:'33063'},cityAt:0});
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+const read=k=>{try{const x=JSON.parse(store.get(k));if(x?.books)return{...blank(),...x}}catch{}return null};
+let uid=store.get('lise:compte')||null;
+const key=()=>uid?GUEST+':'+uid:GUEST;
+let S=read(key())||(uid?null:read('quatrieme:v1'))||blank();
 const seen=new Map();                                  // livres vus pendant la visite
 const book=id=>S.books[id]||seen.get(id);
 let filter='tous',view='mine',sel=null,undo=null,genre='',shown=24,kind='books',allPlaces=false;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast("Impossible d'enregistrer dans ce navigateur")}};
+/* Chaque livre ou mot porte l'heure de sa dernière modification (mt), et chaque suppression laisse une trace (gone) :
+   deux appareils peuvent ainsi changer des choses différentes sans s'écraser. */
+const sig=x=>JSON.stringify({...x,mt:0,eds:0,edKo:0});
+let snap;const shoot=()=>{snap={city:S.city.code};for(const t of['books','words'])for(const k in S[t])snap[t+':'+k]=sig(S[t][k])};
+function stamp(){
+  const now=Date.now();
+  for(const t of['books','words']){for(const k in S[t]){const id=t+':'+k,x=S[t][k];if(snap[id]!==sig(x)){x.mt=now;delete S.gone[id]}else x.mt??=x.at||1}}
+  for(const id in snap){const n=id.indexOf(':'),t=id.slice(0,n);if(n>0&&!S[t][id.slice(n+1)])S.gone[id]??=now}
+  if(snap.city!==S.city.code)S.cityAt=now;
+  shoot();
+}
+const keepLocal=()=>store.set(key(),JSON.stringify(S))||toast("Impossible d'enregistrer dans ce navigateur");
+const save=()=>{stamp();keepLocal();later()};
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return n>0&&n<10000?Math.round(n*100)/100:null};
+/* Tout ce qui vient d'ailleurs (copie, compte) est remis au propre avant d'entrer */
+function sane(d){
+  const o=blank(),T=v=>String(v??'');if(!d||typeof d!=='object')return o;
+  for(const [id,b] of Object.entries(d.books||{}))if(b&&typeof b.title==='string'&&(b.own||b.buy))o.books[id]={...b,id,author:T(b.author),cover:T(b.cover),desc:T(b.desc),note:T(b.note),isbn:T(b.isbn),year:T(b.year),priceYear:T(b.priceYear),priceBy:b.priceBy==='moi'?'moi':'',own:!!b.own,buy:!!b.buy,status:STATUS[b.status]?b.status:'alire',rate:Math.min(5,Math.max(0,b.rate|0)),price:num(b.price),ebook:num(b.ebook),eds:Array.isArray(b.eds)?b.eds:undefined,edKo:false,at:+b.at||1,mt:+b.mt||+b.at||1};
+  for(const [k,w] of Object.entries(d.words||{}))if(w&&typeof w.mot==='string'&&Array.isArray(w.defs))o.words[k]={mot:w.mot,cls:T(w.cls),defs:w.defs.map(x=>({d:T(x?.d),e:T(x?.e)})),syn:[].concat(w.syn||[]).map(T),contr:[].concat(w.contr||[]).map(T),src:w.src==='ado'||w.src==='wikt'?w.src:'',at:+w.at||1,mt:+w.mt||+w.at||1};
+  for(const [k,v] of Object.entries(d.gone||{}))if(+v)o.gone[k]=+v;
+  if(/^\w{5}$/.test(d.city?.code)){o.city={nom:T(d.city.nom),code:d.city.code};o.cityAt=+d.cityAt||0}
+  return o;
+}
+/* Le plus récent gagne, livre par livre. Dit si cet appareil a changé (here) et si le compte doit l'être (there) */
+function merge(R){
+  let here=false,there=false;
+  for(const t of['books','words'])for(const k of new Set([...Object.keys(S[t]),...Object.keys(R[t]),...[...Object.keys(S.gone),...Object.keys(R.gone)].filter(g=>g.startsWith(t+':')).map(g=>g.slice(t.length+1))])){
+    const id=t+':'+k,a=S[t][k],b=R[t][k],ta=Math.max(a?.mt||0,S.gone[id]||0),tb=Math.max(b?.mt||0,R.gone[id]||0);
+    if(tb>ta){if(b&&b.mt>=tb){S[t][k]={...b,eds:a?.eds};delete S.gone[id]}else{delete S[t][k];S.gone[id]=tb}here=true}else if(ta>tb)there=true;
+  }
+  if(R.cityAt>S.cityAt){S.city=R.city;S.cityAt=R.cityAt;here=true}else if(S.cityAt>R.cityAt)there=true;
+  return{here,there};
+}
 const list=f=>Object.values(S.books).filter(f).sort((a,b)=>b.at-a.at);
 
 const mkId=(t,a)=>norm(t)+'|'+(norm(String(a).split(/[&,;]/)[0]).split(' ').pop()||'');
@@ -530,7 +569,7 @@ function change(id,fn,msg){
   if(msg)toast(msg,()=>{if(before)S.books[id]=JSON.parse(before);else{delete S.books[id];seen.set(id,{...src,own:false,buy:false})}save();redraw()});
 }
 function redraw(){
-  drawMine();if(shelves[genre])drawLib();else if($('#ggrid').children.length)$('#ggrid').innerHTML=CLASSIQUES.filter(c=>!genre||c.g===genre).map(c=>card(c.b)).join('');if(!$('#results').hidden)drawResults();if(view==='shop')drawShop();if($('#dlg').open&&openId)drawSheet();nav();
+  drawMine();if(shelves[genre])drawLib();else if($('#ggrid').children.length)$('#ggrid').innerHTML=CLASSIQUES.filter(c=>!genre||c.g===genre).map(c=>card(c.b)).join('');if(!$('#results').hidden)drawResults();if(view==='shop')drawShop();if(view==='dico')drawDico();if($('#dlg').open&&openId)drawSheet();nav();
 }
 
 /* ---------- À acheter ---------- */
@@ -658,13 +697,95 @@ function drawDico(){
 }
 const wordInput=v=>{clearTimeout(wt);$('#clear').hidden=!v;if(v.trim().length>1)wt=setTimeout(()=>lookup(v),700)};
 
+/* ---------- Compte et synchro (Supabase, table « donnees » : chacun n'y lit que ses lignes) ---------- */
+const SB_URL='https://jwrgbjflioysmttcgudf.supabase.co',SB_KEY='sb_publishable_v52joOn5zmgYV3bBkunY1g_7rYqDDa-',ROW='lise-synchro';
+let sb=null,user=null,state='off',syncing=false,again=false,lt;
+const typing=()=>!!document.activeElement?.matches('#note,#city,[data-price],#mt,#ma,#mp,#ed');
+const STATE={off:['Me connecter','--clown'],sync:['Synchro…','--lime'],ok:['Synchronisé','--turq'],late:['Hors ligne','--clown'],out:['Me reconnecter','--clown']};
+function setState(x){
+  state=x;const[l,c]=STATE[x];$('#acct').textContent=l;$('#acct').style.setProperty('--c',`var(${c})`);
+  $('#foot').textContent=uid?'Tes livres et tes mots sont enregistrés dans ton compte et se retrouvent sur tous tes appareils connectés.':'Tes livres et tes mots sont enregistrés seulement sur cet appareil. Connecte-toi pour les retrouver partout, ou fais une copie.';
+  const m=$('#accstate');if(m)m.textContent=stateText();
+}
+const stateText=()=>({ok:'Tout est à jour.',sync:'Synchronisation en cours…',late:'Pas de connexion au compte. Tes changements sont gardés ici et partiront tout seuls.',out:'Ta session est terminée. Reconnecte-toi pour reprendre la synchro.',off:''})[state];
+const later=()=>{if(!user)return;clearTimeout(lt);lt=setTimeout(sync,1500)};
+async function sync(){
+  if(!user)return false;if(syncing){again=true;return false}
+  syncing=true;again=false;setState('sync');const me=user.id;let ok=false;
+  try{
+    const{data,error}=await sb.from('donnees').select('valeur').eq('user_id',me).eq('cle',ROW).maybeSingle();if(error)throw error;
+    if(user?.id!==me)return false;
+    let raw=null;if(data)raw=JSON.parse(data.valeur);
+    const m=merge(sane(raw));
+    if(m.here){shoot();keepLocal();refresh()}
+    if(m.there){
+      const books={};for(const k in S.books){const{eds,edKo,...b}=S.books[k];books[k]=b}
+      const w=await sb.from('donnees').upsert({user_id:me,cle:ROW,valeur:JSON.stringify({v:1,books,words:S.words,gone:S.gone,city:S.city,cityAt:S.cityAt}),maj:new Date().toISOString()},{onConflict:'user_id,cle'});if(w.error)throw w.error;
+    }
+    ok=true;
+  }catch(e){console.warn('Lise, synchro :',e)}
+  finally{syncing=false;if(user?.id===me)setState(ok?'ok':'late')}
+  if(again)later();return ok;
+}
+const refresh=()=>{if(typing())return setTimeout(refresh,1500);redraw()};
+/* À la connexion, ce qui était sur l'appareil sans compte rejoint le compte */
+function enter(u){
+  user=u;
+  if(uid!==u.id){
+    const guest=uid?read(GUEST):S;uid=u.id;store.set('lise:compte',uid);S=read(key())||blank();
+    if(guest){const g=sane(guest);g.gone={};merge(g)}
+    shoot();if(store.set(key(),JSON.stringify(S))){store.del(GUEST);store.del('quatrieme:v1')}refresh();
+  }
+  sync();
+}
+async function startAccount(){
+  if(!window.supabase)return setState(uid?'late':'off');
+  sb=window.supabase.createClient(SB_URL,SB_KEY);setState(uid?'sync':'off');
+  sb.auth.onAuthStateChange((ev,ses)=>setTimeout(()=>{
+    if(ses?.user){if(user?.id!==ses.user.id)enter(ses.user)}
+    else if(ev==='SIGNED_OUT'||ev==='INITIAL_SESSION'){user=null;setState(uid?(navigator.onLine===false?'late':'out'):'off')}
+  }));
+}
+function account(){
+  openId=null;
+  $('#dlg').innerHTML=`<button class="btn close" data-act="close" aria-label="Fermer">×</button>`+(user?
+   `<h3 style="font-size:34px;padding-right:52px">Mon compte</h3><p style="margin-top:10px;overflow-wrap:anywhere">${esc(user.email)}</p><p id="accstate" class="box">${esc(stateText())}</p>
+    <div class="row" style="margin-top:18px"><button class="btn lime" data-act="syncnow">Synchroniser maintenant</button><button class="btn" data-act="logout">Me déconnecter</button></div>
+    <p class="soft" style="margin-top:14px;font-size:15px">Ça déconnecte aussi Differents et l'emploi du temps dans ce navigateur, car ils partagent ce compte.</p>`:
+   `<form id="acc"><h3 style="font-size:34px;padding-right:52px">Me connecter</h3><p style="margin-top:10px">Utilise le même compte que Differents. Tes livres et tes mots te suivront sur tous tes appareils.</p>
+    <label for="mail">Adresse mail</label><input class="field" id="mail" type="email" autocomplete="username" required><label for="mdp">Mot de passe</label><input class="field" id="mdp" type="password" autocomplete="current-password" minlength="6" required>
+    <p id="accmsg" role="alert" style="margin-top:14px;font-weight:700"></p>
+    <div class="row" style="margin-top:12px"><button class="btn lime">Me connecter</button><button type="button" class="btn" data-act="signup">Créer un compte</button></div></form>`);
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+async function login(create){
+  const f=$('#acc'),msg=t=>{const m=$('#accmsg');if(m)m.textContent=t};if(!f.reportValidity())return;
+  if(!sb)return msg('Le service de compte ne répond pas. Vérifie ta connexion et recharge la page.');
+  const c={email:$('#mail').value.trim(),password:$('#mdp').value};msg(create?'Création du compte…':'Connexion…');
+  try{
+    const{data,error}=create?await sb.auth.signUp({...c,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword(c);
+    if(error)return msg(/invalid login/i.test(error.message)?"L'adresse ou le mot de passe ne va pas.":/not confirmed/i.test(error.message)?"Confirme d'abord ton adresse avec le lien reçu par mail.":/fetch|network/i.test(error.message)?'Pas de connexion au compte pour le moment.':/rate|security purposes/i.test(error.message)?'Trop d\'essais, attends une minute.':'Ça n\'a pas marché : '+error.message);
+    if(!data.session)return msg("Regarde tes mails : clique sur le lien pour confirmer, puis reviens te connecter ici. Si tu as déjà un compte Differents, connecte-toi directement.");
+    $('#dlg').close();toast('Connexion réussie');
+  }catch{msg('Pas de connexion au compte pour le moment.')}
+}
+async function logout(){
+  const saved=await sync(),old=key();
+  await sb.auth.signOut({scope:'local'}).catch(()=>{});
+  user=null;uid=null;store.del('lise:compte');if(saved)store.del(old);
+  S=read(GUEST)||blank();shoot();$('#dlg').close();setState('off');redraw();toast(saved?'Déconnexion faite, tes livres sont dans ton compte':'Déconnexion faite. Les derniers changements partiront à ta prochaine connexion ici');
+}
+addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else if(user&&state!=='ok'){clearTimeout(lt);sync()}});
+setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
+
 /* ---------- Navigation et clics ---------- */
 function nav(){
   const n=list(b=>b.buy).length,m=$('#nbuy');m.hidden=!n;m.textContent=n;
   const cur=$('#results').hidden?view:'';
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.to===cur));
 }
-addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!$('#dlg').open){S=JSON.parse(e.newValue);redraw()}});
+addEventListener('storage',e=>{if(e.key===key()&&e.newValue&&!typing()){S={...blank(),...JSON.parse(e.newValue)};shoot();redraw()}});
 const smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 function go(to){
   $('#q').value='';view=to;search('');$('#q').placeholder=to==='dico'?'Quel mot cherches-tu ?':'Titre, auteur ou ISBN';$('#q').ariaLabel=to==='dico'?'Chercher un mot':'Chercher un livre';if(to==='shop')drawShop();if(to==='dico')drawDico();scrollTo(0,0);nav();
@@ -672,8 +793,8 @@ function go(to){
 function manual(){
   openId=null;$('#dlg').innerHTML=`<button class="btn close" data-act="close" aria-label="Fermer">×</button><form id="mform"><h3 style="font-size:32px;padding-right:52px">Ajouter un livre</h3><label for="mt">Titre</label><input class="field" id="mt" required value="${esc(query)}"><label for="ma">Auteur ou autrice</label><input class="field" id="ma"><label for="mp">Prix, si tu le connais</label><input class="field" id="mp" inputmode="decimal"><div class="row" style="margin-top:20px"><button class="btn lime" value="own">Je l'ai</button><button class="btn pink" value="buy">À acheter</button></div></form>`;$('#dlg').showModal();
 }
-const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return n>0&&n<10000?Math.round(n*100)/100:null};
 const ACT={
+  account,logout,signup:()=>login(true),syncnow:sync,
   word:d=>{$('#q').value='';$('#clear').hidden=true;lookup(d.m);scrollTo({top:0,behavior:smooth})},
   other:()=>{let m;do m=MOTS[Math.random()*MOTS.length|0];while(m.mot===word.mot);wn++;word=m;wstate='';$('#q').value='';$('#clear').hidden=true;drawDico()},
   keep:()=>{const k=word.mot.toLowerCase(),w=word,h=S.words[k];if(h)delete S.words[k];else S.words[k]={...w,at:Date.now()};save();drawDico();toast(h?'Mot retiré':'Mot gardé',()=>{if(h)S.words[k]=h;else delete S.words[k];save();drawDico()})},
@@ -702,11 +823,9 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='ed'){const x=book(openId).eds.find(x=>x.isbn===t.value);change(openId,b=>{b.priceBy='';pick(b,x)});if(!S.books[openId]){pick(book(openId),x);$('#eds').innerHTML=edsHtml(book(openId))}}
   if(t.dataset.price){const p=num(t.value);change(t.dataset.price,b=>{b.price=p;b.priceBy=p?'moi':'';b.priceYear=''})}
-  if(t.id==='file'&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d.books||typeof d.books!=='object')throw 0;const old=S,ok={};
-    for(const [id,b] of Object.entries(d.books))if(b&&typeof b.title==='string'&&(b.own||b.buy))ok[id]={...b,id,author:String(b.author||''),status:STATUS[b.status]?b.status:'alire',rate:Math.min(5,Math.max(0,b.rate|0)),price:num(b.price),ebook:num(b.ebook),eds:Array.isArray(b.eds)?b.eds:undefined,at:+b.at||0};
-    const mots={};for(const [k,w] of Object.entries(d.words||{}))if(w&&typeof w.mot==='string'&&Array.isArray(w.defs))mots[k]={mot:w.mot,cls:String(w.cls||''),defs:w.defs.map(x=>({d:String(x?.d||''),e:String(x?.e||'')})),syn:[].concat(w.syn||[]).map(String),contr:[].concat(w.contr||[]).map(String),src:w.src==='ado'||w.src==='wikt'?w.src:'',at:+w.at||0};
-    S={books:{...S.books,...ok},words:{...S.words,...mots},city:/^\w{5}$/.test(d.city?.code)?{nom:String(d.city.nom),code:d.city.code}:S.city};save();redraw();toast('Copie reprise',()=>{S=old;save();redraw()})}).catch(()=>toast("Ce fichier n'est pas une copie de Lise")).finally(()=>t.value='')});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='mform'){
+  if(t.id==='file'&&t.files[0])t.files[0].text().then(x=>{const d=JSON.parse(x);if(!d.books||typeof d.books!=='object')throw 0;const old=JSON.stringify(S),n=sane(d);
+    Object.assign(S.books,n.books);Object.assign(S.words,n.words);if(d.city)S.city=n.city;save();redraw();toast('Copie reprise',()=>{S=JSON.parse(old);save();redraw()})}).catch(()=>toast("Ce fichier n'est pas une copie de Lise")).finally(()=>t.value='')});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='acc')return login(false);if(e.target.id==='mform'){
   const b=make({title:$('#mt').value.trim(),author:$('#ma').value.trim(),cover:'',desc:''}),p=num($('#mp').value),k=e.submitter?.value||'own';if(!b.title)return;
   $('#dlg').close();change(b.id,x=>{x[k]=true;x[k==='own'?'buy':'own']=false;x.status=x.status||'alire';if(p){x.price=p;x.priceBy='moi'}},k==='own'?'Ajouté à mes livres':'Ajouté à la liste d\'achats')}else{if(view==='dico'){clearTimeout(wt);lookup($('#q').value)}$('#q').blur()}});
 $('#clear').onclick=()=>{$('#q').value='';if(view==='dico'){clearTimeout(wt);$('#clear').hidden=true}else search('');$('#q').focus()};
@@ -726,7 +845,7 @@ if(navigator.userAgentData?.brands?.some(b=>/Chromium/.test(b.brand))){
     el.style.backdropFilter=`url(#lens${i}) blur(7px) saturate(1.7)`};
   const ro=new ResizeObserver(es=>es.forEach(e=>lens(e.target,e.target.tagName)));ro.observe($('nav'));ro.observe($('#bar form'));
 }
-document.body.dataset.v=view;drawMine();drawLib();nav();
+document.body.dataset.v=view;shoot();drawMine();drawLib();nav();startAccount();
 if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

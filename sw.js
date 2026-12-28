@@ -1,5 +1,5 @@
 // Réseau d'abord : les nouvelles versions arrivent tout de suite. La copie gardée sert hors connexion.
-const C='lise-1',F=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='lise-2',F=['./','supabase.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lise-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
